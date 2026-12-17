@@ -1,0 +1,1804 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JEJAK BAIK – Refleksi Wali Murid | SDN Pacul 02</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Nunito & Quicksand -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Nunito', 'sans-serif'],
+                        display: ['Quicksand', 'sans-serif'],
+                    },
+                    colors: {
+                        sage: {
+                            50: '#f4f7f4',
+                            100: '#e4ebe3',
+                            200: '#cad8c8',
+                            300: '#a5bda2',
+                            400: '#7b9d77',
+                            500: '#5c7f58',
+                            600: '#476544',
+                            700: '#395137',
+                            800: '#30422e',
+                            900: '#273726',
+                        },
+                        cream: {
+                            50: '#fdfbf7',
+                            100: '#f9f5ec',
+                            200: '#f2e9d5',
+                            300: '#e6d6b5',
+                        },
+                        softyellow: {
+                            100: '#fef6d8',
+                            200: '#fde9a6',
+                            300: '#fbd76d',
+                            400: '#f4c043',
+                        },
+                        dustypink: {
+                            100: '#f9ecee',
+                            200: '#f2d3d9',
+                            300: '#e5aeb9',
+                            400: '#d48595',
+                            500: '#c06376',
+                        },
+                        warmbrown: {
+                            400: '#9e7b63',
+                            500: '#82614b',
+                            600: '#6b4e3c',
+                            700: '#563e30',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #fdfbf7;
+            background-image: radial-gradient(#e4ebe3 1px, transparent 1px);
+            background-size: 24px 24px;
+            color: #395137;
+            font-family: 'Nunito', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Animasi Daun & Lingkungan */
+        @keyframes sway {
+            0%, 100% { transform: rotate(-2deg); }
+            50% { transform: rotate(2deg); }
+        }
+        @keyframes swaySlow {
+            0%, 100% { transform: rotate(1.5deg); }
+            50% { transform: rotate(-1.5deg); }
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes pulseSoft {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+        }
+
+        .animate-sway {
+            transform-origin: bottom center;
+            animation: sway 5s ease-in-out infinite;
+        }
+        .animate-sway-slow {
+            transform-origin: center center;
+            animation: swaySlow 6s ease-in-out infinite;
+        }
+        .animate-float {
+            animation: float 4s ease-in-out infinite;
+        }
+        .page-fade {
+            animation: fadeIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        /* Animasi Pohon Harapan (15 Daun) */
+        .leaf-btn {
+            transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+            cursor: pointer;
+            user-select: none;
+        }
+        .leaf-btn:hover:not(.leaf-disabled) {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 6px 14px rgba(92, 127, 88, 0.2);
+        }
+        .leaf-selected {
+            background: linear-gradient(135deg, #fbd76d 0%, #f4c043 100%) !important;
+            border-color: #82614b !important;
+            color: #3e2b1f !important;
+            transform: scale(1.07);
+            box-shadow: 0 6px 18px rgba(244, 192, 67, 0.45) !important;
+            font-weight: 800;
+        }
+        .leaf-disabled {
+            opacity: 0.48;
+            cursor: not-allowed;
+        }
+
+        /* Animasi Amplop Surat */
+        .envelope-flap {
+            transform-origin: top center;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .envelope-open .envelope-flap {
+            transform: rotateX(180deg);
+        }
+
+        /* Animasi Bunga Mekar di Halaman Penutup */
+        @keyframes growStem {
+            from { stroke-dashoffset: 160; }
+            to { stroke-dashoffset: 0; }
+        }
+        @keyframes bloomPetal {
+            0% { transform: scale(0); opacity: 0; }
+            70% { transform: scale(1.1); opacity: 1; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        @keyframes flapWing {
+            0%, 100% { transform: scaleX(1); }
+            50% { transform: scaleX(0.35); }
+        }
+        @keyframes butterflyMove {
+            0%, 100% { transform: translate(0, 0) rotate(-5deg); }
+            25% { transform: translate(12px, -10px) rotate(5deg); }
+            50% { transform: translate(22px, 0px) rotate(-3deg); }
+            75% { transform: translate(10px, 8px) rotate(4deg); }
+        }
+
+        .stem-path {
+            stroke-dasharray: 160;
+            stroke-dashoffset: 160;
+            animation: growStem 1.2s ease-out forwards;
+        }
+        .leaf-grow {
+            transform-origin: center;
+            transform: scale(0);
+            animation: bloomPetal 0.7s ease-out 0.7s forwards;
+        }
+        .flower-bloom {
+            transform-origin: 120px 85px;
+            transform: scale(0);
+            animation: bloomPetal 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) 1.1s forwards;
+        }
+        .butterfly {
+            animation: butterflyMove 6s ease-in-out infinite;
+        }
+        .butterfly-wing {
+            transform-origin: center;
+            animation: flapWing 0.35s ease-in-out infinite;
+        }
+
+        /* Style Cetak PDF */
+        @media print {
+            body { background: white !important; }
+            .no-print { display: none !important; }
+            .print-only { display: block !important; }
+            .print-modal {
+                position: static !important;
+                background: white !important;
+                box-shadow: none !important;
+                max-width: 100% !important;
+                max-height: none !important;
+                overflow: visible !important;
+                padding: 0 !important;
+                margin: 0 !important;
+            }
+        }
+
+        /* Scrollbar halus */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #f4f7f4; }
+        ::-webkit-scrollbar-thumb { background: #cad8c8; border-radius: 999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #7b9d77; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- ==================== HEADER STICKY ==================== -->
+    <header class="sticky top-0 z-40 bg-cream-50/95 backdrop-blur-md border-b border-sage-200/80 shadow-sm no-print">
+        <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between">
+            <button onclick="goHomeOrConfirm()" class="flex items-center gap-2.5 text-left group">
+                <div class="w-9 h-9 rounded-2xl bg-sage-500 text-white flex items-center justify-center shadow-sm group-hover:bg-sage-600 transition">
+                    <i class="fa-solid fa-seedling text-lg"></i>
+                </div>
+                <div>
+                    <h1 class="font-display font-bold text-sage-800 text-base sm:text-lg leading-tight tracking-wide">JEJAK BAIK</h1>
+                    <p class="text-[11px] text-warmbrown-500 font-semibold leading-none">SDN Pacul 02 • Kelas 5</p>
+                </div>
+            </button>
+
+            <div class="flex items-center gap-2">
+                <!-- Status Koneksi / Draft -->
+                <span id="draft-badge" class="hidden sm:inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-1 rounded-full bg-sage-100 text-sage-700">
+                    <i class="fa-solid fa-cloud-check"></i> Draft tersimpan
+                </span>
+                <!-- Tombol Ruang Guru -->
+                <button onclick="openTeacherLogin()" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-warmbrown-500 hover:bg-warmbrown-600 text-white text-xs sm:text-sm font-bold shadow-sm transition active:scale-95">
+                    <i class="fa-solid fa-chalkboard-user"></i>
+                    <span>Ruang Guru</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== NOTIFIKASI TOAST ==================== -->
+    <div id="toast-container" class="fixed top-20 right-4 left-4 sm:left-auto sm:w-96 z-50 flex flex-col gap-2 pointer-events-none no-print"></div>
+
+    <!-- ==================== KONTEN UTAMA ==================== -->
+    <main class="flex-1 w-full max-w-4xl mx-auto px-4 py-6 sm:py-8 no-print">
+
+        <!-- ================= HALAMAN 1: COVER ================= -->
+        <section id="page-cover" class="page-fade">
+            <div class="bg-white/90 rounded-3xl shadow-md border border-sage-200 overflow-hidden relative">
+                <!-- Dekorasi Sudut -->
+                <div class="absolute top-0 right-0 w-40 h-40 bg-softyellow-100 rounded-bl-full opacity-70 pointer-events-none"></div>
+                <div class="absolute bottom-0 left-0 w-36 h-36 bg-dustypink-100 rounded-tr-full opacity-60 pointer-events-none"></div>
+
+                <div class="relative z-10 p-6 sm:p-10 text-center flex flex-col items-center">
+                    <!-- Badge Sekolah -->
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-sage-100 border border-sage-200 text-sage-700 text-xs sm:text-sm font-bold mb-4">
+                        <i class="fa-solid fa-school text-sage-500"></i>
+                        SDN PACUL 02 &bull; Kelas 5 &bull; Wali Kelas: Bu Bety
+                    </div>
+
+                    <!-- Ilustrasi SVG Pohon Besar -->
+                    <div class="w-full max-w-xs sm:max-w-sm mx-auto my-2">
+                        <svg viewBox="0 0 360 270" class="w-full h-auto drop-shadow-sm" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Matahari -->
+                            <circle cx="295" cy="52" r="24" fill="#fde9a6" class="animate-float"/>
+                            <circle cx="295" cy="52" r="18" fill="#fbd76d"/>
+                            <!-- Awan -->
+                            <g fill="#ffffff" opacity="0.9" class="animate-float" style="animation-delay: 1s;">
+                                <ellipse cx="75" cy="58" rx="28" ry="13"/>
+                                <circle cx="62" cy="48" r="13"/>
+                                <circle cx="84" cy="45" r="15"/>
+                            </g>
+                            <!-- Tanah & Rumput -->
+                            <path d="M20 245 Q180 218 340 245 L340 265 L20 265 Z" fill="#cad8c8"/>
+                            <path d="M40 245 Q180 226 320 245" fill="none" stroke="#a5bda2" stroke-width="3" stroke-linecap="round"/>
+                            <!-- Akar Pohon -->
+                            <path d="M168 232 Q145 245 120 248 M192 232 Q215 245 242 249 M176 234 Q168 250 156 256 M184 234 Q194 250 208 255" stroke="#6b4e3c" stroke-width="5" stroke-linecap="round" fill="none"/>
+                            <!-- Batang & Cabang Pohon -->
+                            <path d="M166 235 Q168 180 155 140 Q145 110 120 98 M194 235 Q192 180 205 140 Q218 110 242 96" stroke="#6b4e3c" stroke-width="14" stroke-linecap="round" fill="none"/>
+                            <path d="M168 235 L192 235 L188 150 L172 150 Z" fill="#82614b"/>
+                            <path d="M180 165 Q180 125 180 85" stroke="#6b4e3c" stroke-width="10" stroke-linecap="round"/>
+                            <!-- Rimbun Daun -->
+                            <g class="animate-sway-slow">
+                                <circle cx="180" cy="82" r="50" fill="#7b9d77"/>
+                                <circle cx="122" cy="108" r="40" fill="#5c7f58"/>
+                                <circle cx="238" cy="108" r="40" fill="#5c7f58"/>
+                                <circle cx="145" cy="75" r="34" fill="#a5bda2"/>
+                                <circle cx="218" cy="78" r="32" fill="#a5bda2"/>
+                                <circle cx="180" cy="112" r="36" fill="#7b9d77"/>
+                                <!-- Aksen Daun Kecil & Bunga -->
+                                <circle cx="140" cy="95" r="6" fill="#fbd76d"/>
+                                <circle cx="215" cy="102" r="7" fill="#e5aeb9"/>
+                                <circle cx="182" cy="64" r="6" fill="#fde9a6"/>
+                                <circle cx="112" cy="122" r="5" fill="#f2d3d9"/>
+                                <circle cx="248" cy="94" r="5" fill="#fbd76d"/>
+                                <circle cx="168" cy="124" r="5" fill="#f9ecee"/>
+                                <circle cx="198" cy="84" r="4" fill="#e5aeb9"/>
+                            </g>
+                            <!-- Bunga kecil di tanah -->
+                            <g transform="translate(88, 226)">
+                                <path d="M0 16 L0 4" stroke="#5c7f58" stroke-width="2.5"/>
+                                <circle cx="0" cy="2" r="5" fill="#e5aeb9"/>
+                                <circle cx="0" cy="2" r="2" fill="#fbd76d"/>
+                            </g>
+                            <g transform="translate(274, 228)">
+                                <path d="M0 14 L0 4" stroke="#5c7f58" stroke-width="2.5"/>
+                                <circle cx="0" cy="2" r="4.5" fill="#fbd76d"/>
+                                <circle cx="0" cy="2" r="2" fill="#82614b"/>
+                            </g>
+                        </svg>
+                    </div>
+
+                    <h1 class="font-display font-extrabold text-3xl sm:text-5xl text-sage-800 tracking-tight">JEJAK BAIK</h1>
+                    <p class="text-warmbrown-500 font-bold text-base sm:text-xl mt-1 font-display">Merayakan Setiap Proses, Menumbuhkan Harapan.</p>
+                    <p class="text-sage-600 font-semibold text-sm mt-1">Refleksi Wali Murid Semester 1</p>
+
+                    <!-- Kutipan Pembuka -->
+                    <div class="mt-6 max-w-2xl bg-cream-100/90 border border-cream-300 rounded-2xl p-5 sm:p-6 shadow-inner">
+                        <p class="text-sage-700 text-sm sm:text-base leading-relaxed italic font-medium">
+                            "Setiap anak punya cerita, setiap perjalanan punya makna dan berhak dirayakan. Mari sejenak melihat kembali perjalanan hebat anak selama satu semester pertama. Bukan untuk membandingkan, tetapi untuk menghargai setiap proses dan menemukan hal baik yang bisa kita kuatkan bersama."
+                        </p>
+                    </div>
+
+                    <!-- Tombol Mulai -->
+                    <button onclick="startReflection()" class="mt-7 inline-flex items-center justify-center gap-3 px-8 py-4 rounded-2xl bg-sage-600 hover:bg-sage-700 text-white font-display font-bold text-base sm:text-lg shadow-lg shadow-sage-500/30 transition transform hover:-translate-y-0.5 active:scale-95 w-full sm:w-auto">
+                        <span>MULAI REFLEKSI</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+
+                    <!-- Keterangan Kecil -->
+                    <p class="mt-4 text-xs sm:text-sm text-sage-600/90 max-w-md">
+                        Refleksi ini merupakan ruang berbagi antara orang tua dan guru untuk mendampingi tumbuh kembang ananda.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= HALAMAN 2: IDENTITAS ANANDA ================= -->
+        <section id="page-identity" class="hidden page-fade">
+            <div class="bg-white rounded-3xl shadow-md border border-sage-200 p-6 sm:p-8 max-w-2xl mx-auto">
+                <div class="flex items-center gap-3 mb-6 pb-4 border-b border-sage-100">
+                    <div class="w-12 h-12 rounded-2xl bg-dustypink-100 text-dustypink-500 flex items-center justify-center text-xl">
+                        <i class="fa-solid fa-child-reaching"></i>
+                    </div>
+                    <div>
+                        <h2 class="font-display font-bold text-xl sm:text-2xl text-sage-800">Identitas Ananda</h2>
+                        <p class="text-sm text-sage-600">Mari kenalan terlebih dahulu sebelum memulai refleksi</p>
+                    </div>
+                </div>
+
+                <div class="space-y-5">
+                    <!-- Dropdown Nama Ananda -->
+                    <div>
+                        <label for="input-student-name" class="block text-sm font-bold text-sage-800 mb-1.5">
+                            Nama Lengkap Ananda <span class="text-dustypink-500">*</span>
+                        </label>
+                        <select id="input-student-name" onchange="handleStudentSelect()" class="w-full px-4 py-3.5 rounded-xl border border-sage-300 bg-cream-50 text-sage-800 font-semibold focus:outline-none focus:ring-2 focus:ring-sage-400 focus:border-sage-400 transition">
+                            <option value="">-- Pilih Nama Ananda --</option>
+                        </select>
+                        <p id="student-already-submitted-warning" class="hidden mt-2 text-xs font-bold text-amber-700 bg-softyellow-100 border border-softyellow-300 rounded-xl p-3 flex items-start gap-2">
+                            <i class="fa-solid fa-circle-info mt-0.5"></i>
+                            <span>Refleksi untuk ananda ini sudah pernah dikirim sebelumnya. Jika membutuhkan perubahan, silakan hubungi Bu Bety.</span>
+                        </p>
+                    </div>
+
+                    <!-- Nama Orang Tua -->
+                    <div>
+                        <label for="input-parent-name" class="block text-sm font-bold text-sage-800 mb-1.5">
+                            Nama Ayah / Bunda / Wali Murid <span class="text-dustypink-500">*</span>
+                        </label>
+                        <input type="text" id="input-parent-name" placeholder="Contoh: Ibu Siti Rahayu" class="w-full px-4 py-3.5 rounded-xl border border-sage-300 bg-cream-50 text-sage-800 font-medium focus:outline-none focus:ring-2 focus:ring-sage-400 transition">
+                    </div>
+
+                    <!-- Hubungan -->
+                    <div>
+                        <label class="block text-sm font-bold text-sage-800 mb-2">
+                            Hubungan dengan Ananda <span class="text-dustypink-500">*</span>
+                        </label>
+                        <div class="grid grid-cols-3 gap-3">
+                            <label class="cursor-pointer">
+                                <input type="radio" name="parent-relation" value="Ayah" class="peer sr-only">
+                                <div class="text-center py-3 rounded-xl border-2 border-sage-200 bg-cream-50 font-bold text-sage-700 peer-checked:bg-sage-600 peer-checked:text-white peer-checked:border-sage-600 transition">
+                                    <i class="fa-solid fa-user-tie mr-1"></i> Ayah
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="parent-relation" value="Ibu" class="peer sr-only" checked>
+                                <div class="text-center py-3 rounded-xl border-2 border-sage-200 bg-cream-50 font-bold text-sage-700 peer-checked:bg-sage-600 peer-checked:text-white peer-checked:border-sage-600 transition">
+                                    <i class="fa-solid fa-person-dress mr-1"></i> Ibu
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="parent-relation" value="Wali" class="peer sr-only">
+                                <div class="text-center py-3 rounded-xl border-2 border-sage-200 bg-cream-50 font-bold text-sage-700 peer-checked:bg-sage-600 peer-checked:text-white peer-checked:border-sage-600 transition">
+                                    <i class="fa-solid fa-people-roof mr-1"></i> Wali
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- WhatsApp Opsional -->
+                    <div>
+                        <label for="input-parent-wa" class="block text-sm font-bold text-sage-800 mb-1.5">
+                            Nomor WhatsApp Orang Tua <span class="text-sage-500 font-normal text-xs">(Opsional)</span>
+                        </label>
+                        <input type="tel" id="input-parent-wa" placeholder="Contoh: 081234567890" class="w-full px-4 py-3.5 rounded-xl border border-sage-300 bg-cream-50 text-sage-800 font-medium focus:outline-none focus:ring-2 focus:ring-sage-400 transition">
+                    </div>
+                </div>
+
+                <!-- Navigasi -->
+                <div class="mt-8 flex flex-col-reverse sm:flex-row gap-3 justify-between">
+                    <button onclick="showPage('page-cover')" class="px-6 py-3.5 rounded-xl border border-sage-300 text-sage-700 font-bold hover:bg-sage-50 transition">
+                        <i class="fa-solid fa-arrow-left mr-2"></i> Kembali
+                    </button>
+                    <button onclick="saveIdentityAndContinue()" class="px-8 py-3.5 rounded-xl bg-sage-600 hover:bg-sage-700 text-white font-display font-bold shadow-md transition active:scale-95">
+                        LANJUTKAN <i class="fa-solid fa-arrow-right ml-2"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= WRAPPER 6 TAHAP REFLEKSI ================= -->
+        <section id="page-steps-wrapper" class="hidden">
+            <!-- Progress Bar & Navigasi Tahap -->
+            <div class="bg-white rounded-2xl shadow-sm border border-sage-200 p-4 sm:p-5 mb-5">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                    <div class="flex items-center gap-2">
+                        <span id="step-badge-num" class="w-7 h-7 rounded-full bg-sage-600 text-white font-bold text-xs flex items-center justify-center">1</span>
+                        <h3 id="step-header-title" class="font-display font-bold text-sage-800 text-sm sm:text-base">Mengenang Perjalanan</h3>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span id="step-status-pill" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-softyellow-100 text-warmbrown-600">
+                            Sedang dikerjakan
+                        </span>
+                        <span id="step-percent-text" class="text-sm font-extrabold text-sage-700">17%</span>
+                    </div>
+                </div>
+                <div class="w-full h-3 bg-sage-100 rounded-full overflow-hidden">
+                    <div id="step-progress-bar" class="h-full bg-gradient-to-r from-sage-400 to-sage-600 rounded-full transition-all duration-500" style="width: 17%;"></div>
+                </div>
+                <!-- Mini Indicators -->
+                <div class="grid grid-cols-6 gap-1.5 mt-3" id="step-dots-container"></div>
+                <p class="mt-3 text-[11px] sm:text-xs text-warmbrown-500 flex items-center gap-1.5">
+                    <i class="fa-solid fa-lightbulb text-softyellow-400"></i>
+                    <span>Tenang, Ayah/Bunda dapat memeriksa dan mengubah seluruh jawaban kembali sebelum dikirim.</span>
+                </p>
+            </div>
+
+            <!-- ---------- TAHAP 1: MENGENANG PERJALANAN ---------- -->
+            <div id="step-1" class="step-content hidden page-fade bg-white rounded-3xl shadow-md border border-sage-200 p-6 sm:p-8">
+                <div class="mb-6 pb-4 border-b border-sage-100">
+                    <p class="text-xs font-bold uppercase tracking-wider text-warmbrown-400">Tahap 1 dari 6 &bull; Refleksi Pengalaman Semester 1</p>
+                    <h2 class="font-display font-extrabold text-xl sm:text-2xl text-sage-800 mt-1">Mari Mengenang Perjalanan Hebat <span class="js-child-name text-warmbrown-500">Ananda</span></h2>
+                    <p class="text-sm sm:text-base text-sage-600 mt-2 leading-relaxed">
+                        "Setiap hari di sekolah menyimpan cerita. Ada keberhasilan kecil, pengalaman baru, tantangan, dan proses belajar yang mungkin tidak selalu terlihat. Mari kita ingat kembali perjalanan ananda."
+                    </p>
+                </div>
+
+                <div class="space-y-6">
+                    <!-- Q1 -->
+                    <div class="bg-cream-50/80 rounded-2xl p-4 sm:p-5 border border-cream-200">
+                        <label class="block text-sm sm:text-base font-bold text-sage-800 mb-3">
+                            1. Apakah Ayah/Bunda merasa bangga dengan perkembangan <span class="js-child-name">ananda</span> selama semester 1? Mengapa?
+                        </label>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mb-3">
+                            <label class="cursor-pointer">
+                                <input type="radio" name="t1-pride" value="Sangat bangga" class="peer sr-only">
+                                <div class="text-center px-3 py-2.5 rounded-xl border-2 border-sage-200 bg-white font-bold text-sm text-sage-700 peer-checked:bg-sage-600 peer-checked:text-white peer-checked:border-sage-600 transition">
+                                    🌟 Sangat bangga
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="t1-pride" value="Bangga" class="peer sr-only">
+                                <div class="text-center px-3 py-2.5 rounded-xl border-2 border-sage-200 bg-white font-bold text-sm text-sage-700 peer-checked:bg-sage-600 peer-checked:text-white peer-checked:border-sage-600 transition">
+                                    😊 Bangga
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="t1-pride" value="Masih ada hal yang perlu ditingkatkan" class="peer sr-only">
+                                <div class="text-center px-3 py-2.5 rounded-xl border-2 border-sage-200 bg-white font-bold text-sm text-sage-700 peer-checked:bg-warmbrown-500 peer-checked:text-white peer-checked:border-warmbrown-500 transition">
+                                    🌱 Masih perlu ditingkatkan
+                                </div>
+                            </label>
+                        </div>
+                        <textarea id="t1-q1-reason" rows="3" placeholder="Ceritakan alasannya di sini..." class="w-full px-4 py-3 rounded-xl border border-sage-200 bg-white text-sage-800 text-sm focus:outline-none focus:ring-2 focus:ring-sage-400"></textarea>
+                    </div>
+
+                    <!-- Q2 -->
+                    <div>
+                        <label for="t1-q2" class="block text-sm sm:text-base font-bold text-sage-800 mb-2">
+                            2. Apa hal paling membahagiakan yang Ayah/Bunda lihat dari <span class="js-child-name">ananda</span> selama semester 1?
+                        </label>
+                        <textarea id="t1-q2" rows="3" placeholder="Tuliskan momen atau pencapaian yang membuat Ayah/Bunda tersenyum..." class="w-full px-4 py-3 rounded-xl border border-sage-200 bg-cream-50 text-sage-800 text-sm focus:outline-none focus:ring-2 focus:ring-sage-400"></textarea>
+                    </div>
+
+                    <!-- Q3 -->
+                    <div>
+                        <label for="t1-q3" class="block text-sm sm:text-base font-bold text-sage-800 mb-2">
+                            3. Apa pengalaman atau kegiatan sekolah yang paling sering diceritakan <span class="js-child-name">ananda</span> di rumah?
+                        </label>
+                        <textarea id="t1-q3" rows="3" placeholder="Misalnya: belajar bersama teman, kegiatan pramuka, pelajaran favorit..." class="w-full px-4 py-3 rounded-xl border border-sage-200 bg-cream-50 text-sage-800 text-sm focus:outline-none focus:ring-2 focus:ring-sage-400"></textarea>
+                    </div>
+
+                    <!-- Q4 -->
+                    <div>
+                        <label for="t1-q4" class="block text-sm sm:text-base font-bold text-sage-800 mb-2">
+                            4. Apakah <span class="js-child-name">ananda</span> terlihat semakin bersemangat untuk berangkat sekolah dan belajar?
+                        </label>
+                        <textarea id="t1-q4" rows="2" placeholder="Ceritakan semangat belajar ananda sehari-hari..." class="w-full px-4 py-3 rounded-xl border border-sage-200 bg-cream-50 text-sage-800 text-sm focus:outline-none focus:ring-2 focus:ring-sage-400"></textarea>
+                    </div>
+
+                    <!-- Q5 -->
+                    <div>
+                        <label for="t1-q5" class="block text-sm sm:text-base font-bold text-sage-800 mb-2">
+                            5. Perubahan positif apa yang paling Ayah/Bunda rasakan pada <span class="js-child-name">ananda</span> dibandingkan sebelumnya?
+                        </label>
+                        <textarea id="t1-q5" rows="3" placeholder="Perubahan sikap, kebiasaan, atau cara berpikir yang terlihat..." class="w-full px-4 py-3 rounded-xl border border-sage-200 bg-cream-50 text-sage-800 text-sm focus:outline-none focus:ring-2 focus:ring-sage-400"></textarea>
+                    </div>
+
+                    <!-- Q6 -->
+                    <div>
+                        <label for="t1-q6" class="block text-sm sm:text-base font-bold text-sage-800 mb-2">
+                            6. Adakah pengalaman atau tantangan yang menurut Ayah/Bunda cukup sulit dilalui <span class="js-child-name">ananda</span> semester ini?
+                        </label>
+                        <textarea id="t1-q6" rows="3" placeholder="Ceritakan bila ada pelajaran, pergaulan, atau kondisi yang cukup menantang..." class="w-full px-4 py-3 rounded-xl border border-sage-200 bg-cream-50 text-sage-800 text-sm focus:outline-none focus:ring-2 focus:ring-sage-400"></textarea>
+                    </div>
+
+                    <!-- Q7 -->
+                    <div>
+                        <label for="t1-q7" class="block text-sm sm:text-base font-bold text-sage-800 mb-2">
+                            7. Hal apa yang ingin Ayah/Bunda sampaikan kepada <span class="js-child-name">ananda</span> terkait perjalanan belajarnya selama semester 1?
+                        </label>
+                        <textarea id="t1-q7" rows="3" placeholder="Kata-kata penyemangat untuk perjalanan belajar ananda..." class="w-full px-4 py-3 rounded-xl border border-sage-200 bg-cream-50 text-sage-800 text-sm focus:outline-none focus:ring-2 focus:ring-sage-400"></textarea>
+                    </div>
+                </div>
+
+                <div class="mt-8 flex flex-col-reverse sm:flex-row gap-3 justify-between">
+                    <button onclick="showPage('page-identity')" class="px-6 py-3.5 rounded-xl border border-sage-300 text-sage-700 font-bold hover:bg-sage-50 transition">
+                        <i class="fa-solid fa-arrow-left mr-2"></i> Kembali ke Identitas
+                    </button>
+                    <button onclick="goToStep(2)" class="px-8 py-3.5 rounded-xl bg-sage-600 hover:bg-sage-700 text-white font-display font-bold shadow-md transition active:scale-95">
+                        Lanjut ke Tahap 2 <i class="fa-solid fa-arrow-right ml-2"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- ---------- TAHAP 2: MENGENALI TUMBUH KEMBANG ---------- -->
+            <div id="step-2" class="step-content hidden page-fade bg-white rounded-3xl shadow-md border border-sage-200 p-6 sm:p-8">
+                <div class="mb-6 pb-4 border-b border-sage-100">
+                    <p class="text-xs font-bold uppercase tracking-wider text-warmbrown-400">Tahap 2 dari 6 &bull; Mengamati Perkembangan Ananda</p>
+                    <h2 class="font-display font-extrabold text-xl sm:text-2xl text-sage-800 mt-1">Setiap Anak Bertumbuh dengan Caranya Sendiri</h2>
+                    <p class="text-sm sm:text-base text-sage-600 mt-2 leading-relaxed">
+                        "Tidak semua perkembangan terlihat dalam angka. Ada keberanian mencoba, kesediaan membantu, kemandirian, dan kebiasaan baik yang tumbuh perlahan."
+                    </p>
+                </div>
+
+                <div class="space-y-5">
+                    <div>
+                        <label for="t2-q1" class="block text-sm sm:text-base font-bold text-sage-800 mb-2">1. Dalam hal apa Ayah/Bunda melihat <span class="js-child-name">ananda</span> semakin mandiri?</label>
+                        <textarea id="t2-q1" rows="2" placeholder="Contoh: menyiapkan buku sendiri, mandi, merapikan barang..." class="w-full px-4 py-3 rounded-xl border border-sage-200 bg-cream-50 text-sage-800 text-sm focus:outline-none focus:ring-2 focus:ring-sage-400"></textarea>
+                    </div>
+                    <div>
+                        <label for="t2-q2" class="block text-sm sm:text-base font-bold text-sage-800 mb-2">2. Bagaimana kebiasaan <span class="js-child-name">ananda</span> dalam menjalankan tanggung jawab di rumah?</label>
+                        <textarea id="t2-q2" rows="2" placeholder="Ceritakan tanggung jawab kecil yang dijalani di rumah..." class="w-full px-4 py-3 rounded-xl border border-sage-200 bg-cream-50 text-sage-800 text-sm focus:outline-none focus:ring-2 focus:ring-sage-400"></textarea>
+                    </div>
+                    <div>
+                        <label for="t2-q3" class="block text-sm sm:text-base font-bold text-sage-800 mb-2">3. Bagaimana <span class="js-child-name">ananda</span> menghadapi kesulitan atau kegagalan?</label>
+                        <textarea id="t2-q3" rows="2" placeholder="Misalnya: langsung menyerah, bercerita, atau mau mencoba lagi..." class="w-full px-4 py-3 rounded-xl border border-sage-200 bg-cream-50 text-sage-800 text-sm focus:outline-none focus:ring-2 focus:ring-sage-400"></textarea>
+                    </div>
+                    <div>
+                        <label for="t2-q4" class="block text-sm sm:text-base font-bold text-sage-800 mb-2">4. Apakah <span class="js-child-name">ananda</span> sudah mulai berani menyampaikan pendapat dan perasaannya?</label>
+                        <textarea id="t2-q4" rows="2" placeholder="Ceritakan bagaimana ananda mengekspresikan isi hatinya..." class="w-full px-4 py-3 rounded-xl border border-sage-200 bg-cream-50 text-sage-800 text-sm focus:outline-none focus:ring-2 focus:ring-sage-400"></textarea>
+                    </div>
+                    <div>
+                        <label for="t2-q5" class="block text-sm sm:text-base font-bold text-sage-800 mb-2">5. Bagaimana kebiasaan <span class="js-child-name">ananda</span> dalam berinteraksi dengan saudara, teman, dan orang lain?</label>
+                        <textarea id="t2-q5" rows="2" placeholder="Ceritakan cara ananda berteman dan bersikap kepada orang lain..." class="w-full px-4 py-3 rounded-xl border border-sage-200 bg-cream-50 text-sage-800 text-sm focus:outline-none focus:ring-2 focus:ring-sage-400"></textarea>
+                    </div>
+                    <div>
+                        <label for="t2-q6" class="block text-sm sm:text-base font-bold text-sage-800 mb-2">6. Kebiasaan baik apa yang sudah mulai terlihat tetapi masih perlu pendampingan?</label>
+                        <textarea id="t2-q6" rows="2" placeholder="Hal baik yang sedang bertumbuh dan perlu kita ingatkan..." class="w-full px-4 py-3 rounded-xl border border-sage-200 bg-cream-50 text-sage-800 text-sm focus:outline-none focus:ring-2 focus:ring-sage-400"></textarea>
+                    </div>
+                    <div>
+                        <label for="t2-q7" class="block text-sm sm:text-base font-bold text-sage-800 mb-2">7. Hal apa yang paling membutuhkan perhatian dan dukungan bersama antara rumah dan sekolah?</label>
+                        <textarea id="t2-q7" rows="3" placeholder="Tuliskan hal yang ingin kita sinergikan bersama di semester 2..." class="w-full px-4 py-3 rounded-xl border border-sage-200 bg-cream-50 text-sage-800 text-sm focus:outline-none focus:ring-2 focus:ring-sage-400"></textarea>
+                    </div>
+                </div>
+
+                <div class="mt-8 flex flex-col-reverse sm:flex-row gap-3 justify-between">
+                    <button onclick="goToStep(1)" class="px-6 py-3.5 rounded-xl border border-sage-300 text-sage-700 font-bold hover:bg-sage-50 transition">
+                        <i class="fa-solid fa-arrow-left mr-2"></i> Kembali
+                    </button>
+                    <button onclick="goToStep(3)" class="px-8 py-3.5 rounded-xl bg-sage-600 hover:bg-sage-700 text-white font-display font-bold shadow-md transition active:scale-95">
+                        Lanjut ke Tahap 3 <i class="fa-solid fa-arrow-right ml-2"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- ---------- TAHAP 3: POHON HARAPAN (15 DAUN) ---------- -->
+            <div id="step-3" class="step-content hidden page-fade bg-white rounded-3xl shadow-md border border-sage-200 p-6 sm:p-8">
+                <div class="mb-5 pb-4 border-b border-sage-100">
+                    <p class="text-xs font-bold uppercase tracking-wider text-warmbrown-400">Tahap 3 dari 6 &bull; Memilih 3 Karakter</p>
+                    <h2 class="font-display font-extrabold text-xl sm:text-2xl text-sage-800 mt-1">Pohon Harapan: Tiga Daun untuk Dikuatkan</h2>
+                    <p class="text-sm sm:text-base text-sage-600 mt-2 leading-relaxed">
+                        "Setiap daun melambangkan kebaikan yang dapat terus tumbuh dalam diri <span class="js-child-name font-bold">ananda</span>. Pilihlah <strong>tiga karakter</strong> yang menurut Ayah/Bunda paling ingin dikuatkan pada semester 2."
+                    </p>
+                </div>
+
+                <!-- Indikator Daun Terpilih -->
+                <div class="flex flex-wrap items-center justify-between gap-3 bg-softyellow-100 border border-softyellow-300 rounded-2xl px-4 py-3 mb-6">
+                    <div class="flex items-center gap-2 font-display font-bold text-warmbrown-600">
+                        <i class="fa-solid fa-leaf text-sage-600 text-lg"></i>
+                        <span>Daun terpilih: <span id="leaf-counter" class="text-sage-800 text-lg font-extrabold">0/3</span></span>
+                    </div>
+                    <p class="text-xs text-warmbrown-600 font-semibold">Ketuk daun untuk memilih / ketuk ulang untuk membatalkan.</p>
+                </div>
+
+                <!-- Ilustrasi Pohon + 15 Daun Interaktif -->
+                <div class="relative bg-gradient-to-b from-cream-50 via-sage-50 to-sage-100/80 rounded-3xl border border-sage-200 p-5 sm:p-8 overflow-hidden">
+                    <!-- SVG Batang Pohon Latar Belakang -->
+                    <svg viewBox="0 0 400 320" class="w-full h-full absolute inset-0 pointer-events-none opacity-35" preserveAspectRatio="xMidYMax slice">
+                        <path d="M180 320 Q188 230 172 150 Q150 100 100 75 M220 320 Q212 230 228 150 Q250 100 300 75" stroke="#6b4e3c" stroke-width="26" stroke-linecap="round" fill="none"/>
+                        <path d="M185 320 L215 320 L210 170 L190 170 Z" fill="#82614b"/>
+                        <circle cx="200" cy="115" r="110" fill="#a5bda2"/>
+                        <circle cx="110" cy="130" r="80" fill="#cad8c8"/>
+                        <circle cx="290" cy="130" r="80" fill="#cad8c8"/>
+                    </svg>
+
+                    <!-- Grid 15 Daun Interaktif -->
+                    <div id="leaves-grid" class="relative z-10 flex flex-wrap justify-center gap-2.5 sm:gap-3.5 max-w-2xl mx-auto py-4">
+                        <!-- Diisi oleh JavaScript -->
+                    </div>
+                </div>
+
+                <p class="text-center text-xs sm:text-sm font-bold text-sage-700 mt-4">
+                    <i class="fa-solid fa-sparkles text-softyellow-400 mr-1"></i>
+                    "Tiga kebaikan ini akan menjadi fokus pertumbuhan <span class="js-child-name">ananda</span> pada semester 2."
+                </p>
+
+                <!-- Alasan Memilih -->
+                <div class="mt-6">
+                    <label for="t3-reason" class="block text-sm sm:text-base font-bold text-sage-800 mb-2">
+                        Mengapa Ayah/Bunda memilih tiga karakter tersebut?
+                    </label>
+                    <textarea id="t3-reason" rows="3" placeholder="Ceritakan alasan dan harapan Ayah/Bunda untuk ketiga karakter pilihan..." class="w-full px-4 py-3 rounded-xl border border-sage-200 bg-cream-50 text-sage-800 text-sm focus:outline-none focus:ring-2 focus:ring-sage-400"></textarea>
+                </div>
+
+                <div class="mt-8 flex flex-col-reverse sm:flex-row gap-3 justify-between">
+                    <button onclick="goToStep(2)" class="px-6 py-3.5 rounded-xl border border-sage-300 text-sage-700 font-bold hover:bg-sage-50 transition">
+                        <i class="fa-solid fa-arrow-left mr-2"></i> Kembali
+                    </button>
+                    <button onclick="validateStep3AndNext()" class="px-8 py-3.5 rounded-xl bg-sage-600 hover:bg-sage-700 text-white font-display font-bold shadow-md transition active:scale-95">
+                        Lanjut ke Tahap 4 <i class="fa-solid fa-arrow-right ml-2"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- ---------- TAHAP 4: MENANAM KEBIASAAN BAIK ---------- -->
+            <div id="step-4" class="step-content hidden page-fade bg-white rounded-3xl shadow-md border border-sage-200 p-6 sm:p-8">
+                <div class="mb-6 pb-4 border-b border-sage-100">
+                    <p class="text-xs font-bold uppercase tracking-wider text-warmbrown-400">Tahap 4 dari 6 &bull; Komitmen Bersama Keluarga</p>
+                    <h2 class="font-display font-extrabold text-xl sm:text-2xl text-sage-800 mt-1">Kebaikan Kecil, Dampak Besar</h2>
+                    <p class="text-sm sm:text-base text-sage-600 mt-2 leading-relaxed">
+                        "Perubahan tidak selalu dimulai dari hal besar. Kebiasaan sederhana yang dilakukan bersama dan berulang dapat menjadi bekal berharga bagi <span class="js-child-name">ananda</span>."
+                    </p>
+                </div>
+
+                <div class="space-y-5">
+                    <!-- Kartu 1 -->
+                    <div class="rounded-2xl border-2 border-sage-200 bg-sage-50/70 p-5">
+                        <div class="flex items-center gap-3 mb-2">
+                            <span class="w-9 h-9 rounded-xl bg-sage-500 text-white flex items-center justify-center font-bold"><i class="fa-solid fa-shield-heart"></i></span>
+                            <h3 class="font-display font-bold text-sage-800 text-base sm:text-lg">1. Kebiasaan yang akan kami pertahankan</h3>
+                        </div>
+                        <p class="text-xs sm:text-sm text-sage-600 mb-3">"Kebiasaan baik apa yang sudah berjalan di rumah dan ingin terus kami jaga?"</p>
+                        <textarea id="t4-keep" rows="3" placeholder="Membaca doa sebelum beraktivitas, belajar mandiri, merapikan tempat tidur, dan sebagainya..." class="w-full px-4 py-3 rounded-xl border border-sage-200 bg-white text-sage-800 text-sm focus:outline-none focus:ring-2 focus:ring-sage-400"></textarea>
+                    </div>
+
+                    <!-- Kartu 2 -->
+                    <div class="rounded-2xl border-2 border-softyellow-300 bg-softyellow-100/50 p-5">
+                        <div class="flex items-center gap-3 mb-2">
+                            <span class="w-9 h-9 rounded-xl bg-softyellow-400 text-warmbrown-700 flex items-center justify-center font-bold"><i class="fa-solid fa-seedling"></i></span>
+                            <h3 class="font-display font-bold text-warmbrown-700 text-base sm:text-lg">2. Kebiasaan baru yang ingin kami bangun</h3>
+                        </div>
+                        <p class="text-xs sm:text-sm text-warmbrown-600 mb-3">"Kebiasaan baru apa yang ingin mulai kami biasakan bersama ananda pada semester 2?"</p>
+                        <textarea id="t4-new" rows="3" placeholder="Tuliskan kebiasaan baru yang ingin mulai ditumbuhkan bersama..." class="w-full px-4 py-3 rounded-xl border border-softyellow-300 bg-white text-sage-800 text-sm focus:outline-none focus:ring-2 focus:ring-softyellow-400"></textarea>
+                    </div>
+
+                    <!-- Kartu 3 -->
+                    <div class="rounded-2xl border-2 border-dustypink-200 bg-dustypink-100/50 p-5">
+                        <div class="flex items-center gap-3 mb-2">
+                            <span class="w-9 h-9 rounded-xl bg-dustypink-400 text-white flex items-center justify-center font-bold"><i class="fa-solid fa-hands-holding-child"></i></span>
+                            <h3 class="font-display font-bold text-sage-800 text-base sm:text-lg">3. Dukungan yang akan kami berikan sebagai orang tua</h3>
+                        </div>
+                        <p class="text-xs sm:text-sm text-sage-600 mb-3">"Apa bentuk dukungan nyata yang akan Ayah/Bunda berikan agar ananda dapat terus bertumbuh?"</p>
+                        <textarea id="t4-support" rows="3" placeholder="Contoh: menemani membaca 15 menit setiap malam, mendengar cerita sepulang sekolah..." class="w-full px-4 py-3 rounded-xl border border-dustypink-200 bg-white text-sage-800 text-sm focus:outline-none focus:ring-2 focus:ring-dustypink-300"></textarea>
+                    </div>
+                </div>
+
+                <div class="mt-8 flex flex-col-reverse sm:flex-row gap-3 justify-between">
+                    <button onclick="goToStep(3)" class="px-6 py-3.5 rounded-xl border border-sage-300 text-sage-700 font-bold hover:bg-sage-50 transition">
+                        <i class="fa-solid fa-arrow-left mr-2"></i> Kembali
+                    </button>
+                    <button onclick="goToStep(5)" class="px-8 py-3.5 rounded-xl bg-sage-600 hover:bg-sage-700 text-white font-display font-bold shadow-md transition active:scale-95">
+                        Lanjut ke Tahap 5 <i class="fa-solid fa-arrow-right ml-2"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- ---------- TAHAP 5: SURAT PENUH APRESIASI ---------- -->
+            <div id="step-5" class="step-content hidden page-fade bg-white rounded-3xl shadow-md border border-sage-200 p-6 sm:p-8">
+                <div class="mb-6 pb-4 border-b border-sage-100">
+                    <p class="text-xs font-bold uppercase tracking-wider text-warmbrown-400">Tahap 5 dari 6 &bull; Pesan untuk Ananda dan Guru</p>
+                    <h2 class="font-display font-extrabold text-xl sm:text-2xl text-sage-800 mt-1">Surat Penuh Apresiasi</h2>
+                </div>
+
+                <!-- Bagian 1: Amplop Surat untuk Ananda -->
+                <div class="bg-dustypink-100/60 border border-dustypink-200 rounded-3xl p-5 sm:p-6 mb-6">
+                    <div class="flex flex-col sm:flex-row items-center gap-4 mb-4">
+                        <div id="envelope-wrapper" onclick="openEnvelope()" class="cursor-pointer flex-shrink-0 group">
+                            <svg width="110" height="80" viewBox="0 0 110 80" class="drop-shadow-sm">
+                                <rect x="5" y="15" width="100" height="60" rx="8" fill="#fdfbf7" stroke="#d48595" stroke-width="2.5"/>
+                                <path d="M5 20 L55 50 L105 20" fill="none" stroke="#e5aeb9" stroke-width="2"/>
+                                <path class="envelope-flap" d="M5 15 L55 48 L105 15 Z" fill="#f2d3d9" stroke="#d48595" stroke-width="2" stroke-linejoin="round"/>
+                                <circle cx="55" cy="45" r="8" fill="#c06376"/>
+                                <path d="M52 45 L55 48 L58 43" stroke="#fff" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <div class="text-center sm:text-left">
+                            <h3 class="font-display font-bold text-lg sm:text-xl text-sage-800">Sepucuk Surat dari Ayah/Bunda</h3>
+                            <p class="text-xs sm:text-sm text-sage-600 mt-1">"Di balik setiap proses tumbuh seorang anak, ada kata-kata sederhana yang mungkin sangat berarti untuk didengar. Tuliskan pesan terbaik Ayah/Bunda untuk <span class="js-child-name font-bold">ananda</span>."</p>
+                            <button type="button" onclick="openEnvelope()" id="btn-open-envelope" class="mt-2 inline-flex items-center gap-1.5 text-xs font-bold text-dustypink-500 hover:text-dustypink-600 underline">
+                                <i class="fa-solid fa-envelope-open-text"></i> Ketuk amplop untuk membuka / menulis surat
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="letter-child-box" class="hidden page-fade mt-3">
+                        <label for="t5-letter-child" class="block text-sm font-bold text-sage-800 mb-2">Pesan Ayah/Bunda untuk <span class="js-child-name">ananda</span>...</label>
+                        <textarea id="t5-letter-child" rows="5" placeholder="Anakku sayang, terima kasih sudah berusaha dan bertumbuh selama semester ini. Ayah/Bunda bangga karena..." class="w-full px-4 py-3.5 rounded-2xl border-2 border-dustypink-200 bg-cream-50 text-sage-800 text-sm leading-relaxed focus:outline-none focus:ring-2 focus:ring-dustypink-300"></textarea>
+                    </div>
+                </div>
+
+                <!-- Bagian 2: Pesan untuk Bu Bety -->
+                <div class="bg-sage-50/80 border border-sage-200 rounded-3xl p-5 sm:p-6">
+                    <div class="flex items-center gap-3 mb-2">
+                        <span class="w-10 h-10 rounded-xl bg-sage-600 text-white flex items-center justify-center"><i class="fa-solid fa-chalkboard-user"></i></span>
+                        <div>
+                            <h3 class="font-display font-bold text-lg sm:text-xl text-sage-800">Sepucuk Pesan untuk Bu Bety</h3>
+                            <p class="text-xs text-sage-600">Wali Kelas 5 SDN Pacul 02</p>
+                        </div>
+                    </div>
+                    <p class="text-xs sm:text-sm text-sage-600 mb-3">"Perjalanan pendidikan anak merupakan kerja sama antara keluarga dan sekolah. Setiap masukan, cerita, dan harapan Ayah/Bunda sangat berarti bagi kami."</p>
+                    <textarea id="t5-letter-teacher" rows="4" placeholder="Pesan, apresiasi, saran, atau harapan Ayah/Bunda untuk Bu Bety sebagai wali kelas..." class="w-full px-4 py-3.5 rounded-2xl border border-sage-300 bg-white text-sage-800 text-sm leading-relaxed focus:outline-none focus:ring-2 focus:ring-sage-400"></textarea>
+                </div>
+
+                <div class="mt-8 flex flex-col-reverse sm:flex-row gap-3 justify-between">
+                    <button onclick="goToStep(4)" class="px-6 py-3.5 rounded-xl border border-sage-300 text-sage-700 font-bold hover:bg-sage-50 transition">
+                        <i class="fa-solid fa-arrow-left mr-2"></i> Kembali
+                    </button>
+                    <button onclick="goToStep(6)" class="px-8 py-3.5 rounded-xl bg-sage-600 hover:bg-sage-700 text-white font-display font-bold shadow-md transition active:scale-95">
+                        Periksa Ringkasan <i class="fa-solid fa-arrow-right ml-2"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- ---------- TAHAP 6: MERAYAKAN JEJAK BAIK ---------- -->
+            <div id="step-6" class="step-content hidden page-fade bg-white rounded-3xl shadow-md border border-sage-200 p-6 sm:p-8">
+                <div class="mb-6 pb-4 border-b border-sage-100 text-center">
+                    <p class="text-xs font-bold uppercase tracking-wider text-warmbrown-400">Tahap 6 dari 6 &bull; Pemeriksaan Akhir</p>
+                    <h2 class="font-display font-extrabold text-xl sm:text-2xl text-sage-800 mt-1">Sebelum Mengirim, Mari Kita Periksa Kembali</h2>
+                    <p class="text-sm text-sage-600 mt-1">Pastikan semua cerita dan harapan Ayah/Bunda untuk <span class="js-child-name font-bold">ananda</span> sudah sesuai.</p>
+                </div>
+
+                <div id="summary-container" class="space-y-4 text-sm">
+                    <!-- Diisi secara dinamis oleh JS -->
+                </div>
+
+                <div class="mt-8 flex flex-col-reverse sm:flex-row gap-3 justify-between items-center">
+                    <button onclick="goToStep(5)" class="w-full sm:w-auto px-6 py-3.5 rounded-xl border border-sage-300 text-sage-700 font-bold hover:bg-sage-50 transition">
+                        ← KEMBALI EDIT
+                    </button>
+                    <button onclick="openConfirmSubmitModal()" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-sage-600 to-sage-700 hover:from-sage-700 hover:to-sage-800 text-white font-display font-bold text-base shadow-lg shadow-sage-500/30 transition active:scale-95">
+                        KIRIM REFLEKSI 🌿
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= HALAMAN PENUTUP: BUNGA TELAH TUMBUH ================= -->
+        <section id="page-closing" class="hidden page-fade">
+            <div class="bg-white rounded-3xl shadow-lg border border-sage-200 p-6 sm:p-10 text-center relative overflow-hidden">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-sage-100 text-sage-700 text-xs font-extrabold mb-3">
+                    <i class="fa-solid fa-circle-check text-sage-600"></i>
+                    <span>STATUS: TERKIRIM</span>
+                    <span class="text-sage-400">•</span>
+                    <span id="closing-timestamp">-</span>
+                </div>
+
+                <!-- Animasi SVG Bunga Mekar + Kupu-kupu -->
+                <div class="w-48 sm:w-56 mx-auto my-2">
+                    <svg viewBox="0 0 240 210" class="w-full h-auto">
+                        <!-- Tanah -->
+                        <ellipse cx="120" cy="190" rx="75" ry="14" fill="#e6d6b5"/>
+                        <ellipse cx="120" cy="188" rx="58" ry="10" fill="#82614b" opacity="0.25"/>
+                        <!-- Batang -->
+                        <path d="M120 186 Q116 140 120 85" stroke="#5c7f58" stroke-width="6" stroke-linecap="round" fill="none" class="stem-path"/>
+                        <!-- Daun Kiri & Kanan -->
+                        <path d="M119 148 Q85 135 80 112 Q105 118 119 142 Z" fill="#7b9d77" class="leaf-grow"/>
+                        <path d="M121 138 Q155 125 162 102 Q135 108 121 132 Z" fill="#a5bda2" class="leaf-grow"/>
+                        <!-- Kelopak Bunga -->
+                        <g class="flower-bloom">
+                            <circle cx="120" cy="60" r="18" fill="#e5aeb9"/>
+                            <circle cx="144" cy="77" r="18" fill="#f2d3d9"/>
+                            <circle cx="135" cy="105" r="18" fill="#e5aeb9"/>
+                            <circle cx="105" cy="105" r="18" fill="#f2d3d9"/>
+                            <circle cx="96" cy="77" r="18" fill="#e5aeb9"/>
+                            <circle cx="120" cy="85" r="16" fill="#fbd76d"/>
+                            <circle cx="120" cy="85" r="9" fill="#f4c043"/>
+                        </g>
+                        <!-- Kupu-kupu -->
+                        <g class="butterfly" transform="translate(155, 42)">
+                            <g class="butterfly-wing">
+                                <ellipse cx="-7" cy="0" rx="8" ry="11" fill="#fde9a6" transform="rotate(-25)"/>
+                                <ellipse cx="7" cy="0" rx="8" ry="11" fill="#fde9a6" transform="rotate(25)"/>
+                            </g>
+                            <line x1="0" y1="-8" x2="0" y2="8" stroke="#6b4e3c" stroke-width="2" stroke-linecap="round"/>
+                        </g>
+                    </svg>
+                </div>
+
+                <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-sage-800 tracking-tight">YEAY! JEJAK BAIK TELAH TERTANAM!</h2>
+                <p class="text-warmbrown-600 font-bold text-base sm:text-lg mt-2">
+                    "Alhamdulillah, bunga kebaikan ananda <span id="closing-child-name" class="text-sage-700 underline decoration-softyellow-300 decoration-4"></span> telah tumbuh."
+                </p>
+
+                <p class="text-sm sm:text-base text-sage-600 mt-4 max-w-xl mx-auto leading-relaxed">
+                    Refleksi Ayah/Bunda telah berhasil dikirim kepada <strong>Bu Bety</strong> sebagai bagian dari perjalanan pengambilan rapor Semester 1. Terima kasih, Ayah dan Bunda, telah meluangkan waktu untuk melihat kembali perjalanan ananda.
+                </p>
+
+                <!-- Kalimat Filosofis -->
+                <div class="mt-6 max-w-2xl mx-auto bg-cream-100 border border-cream-300 rounded-2xl p-5 sm:p-6 text-left sm:text-center">
+                    <p class="text-sage-700 text-sm sm:text-base leading-relaxed italic">
+                        "Anak tidak harus selalu menjadi yang terbaik, tetapi setiap anak berhak mendapatkan kesempatan untuk terus bertumbuh.<br><br>
+                        Tidak perlu membandingkan langkahnya dengan langkah anak lain. Sebab setiap anak memiliki waktu, cerita, dan keistimewaannya sendiri.<br><br>
+                        Mari terus berjalan bersama, menguatkan yang sudah baik, mendampingi yang masih berproses, dan merayakan setiap kemajuan sekecil apa pun."
+                    </p>
+                    <div class="mt-5 pt-4 border-t border-cream-300">
+                        <p class="text-xs sm:text-sm text-sage-600">Terima kasih telah menjadi bagian dari perjalanan tumbuh ananda.</p>
+                        <p class="font-display font-bold text-sage-800 text-base mt-1">Salam hangat,<br>Bu Bety</p>
+                        <p class="text-xs text-warmbrown-500 font-semibold">Wali Kelas 5 &bull; SDN Pacul 02</p>
+                    </div>
+                </div>
+
+                <button onclick="goHomeFresh()" class="mt-7 inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-sage-100 hover:bg-sage-200 text-sage-800 font-bold text-sm transition">
+                    <i class="fa-solid fa-house"></i> Kembali ke Halaman Awal
+                </button>
+            </div>
+        </section>
+
+        <!-- ================= DASHBOARD RUANG GURU ================= -->
+        <section id="page-teacher-dashboard" class="hidden page-fade space-y-6">
+            <!-- Header Dashboard -->
+            <div class="bg-sage-700 text-white rounded-3xl p-6 shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <p class="text-xs font-bold uppercase tracking-wider text-softyellow-200">Dashboard Terproteksi</p>
+                    <h2 class="font-display font-extrabold text-xl sm:text-2xl mt-0.5">RUANG GURU – JEJAK BAIK</h2>
+                    <p class="text-sm text-sage-100">SDN Pacul 02 &bull; Kelas 5 &bull; Wali Kelas: Bu Bety</p>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="openManageStudentsModal()" class="px-4 py-2 rounded-xl bg-softyellow-300 hover:bg-softyellow-400 text-warmbrown-700 font-bold text-xs sm:text-sm transition">
+                        <i class="fa-solid fa-users-gear mr-1.5"></i> Atur Daftar
+                    </button>
+                    <button onclick="exportToCSV()" class="px-4 py-2 rounded-xl bg-sage-500 hover:bg-sage-400 text-white font-bold text-xs sm:text-sm transition">
+                        <i class="fa-solid fa-file-excel mr-1.5"></i> Ekspor CSV
+                    </button>
+                    <button onclick="logoutTeacher()" class="px-4 py-2 rounded-xl bg-dustypink-500 hover:bg-dustypink-400 text-white font-bold text-xs sm:text-sm transition">
+                        <i class="fa-solid fa-right-from-bracket mr-1.5"></i> Keluar
+                    </button>
+                </div>
+            </div>
+
+            <!-- Statistik Real-Time -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+                <div class="bg-white rounded-2xl p-4 border border-sage-200 shadow-sm">
+                    <p class="text-xs font-bold text-sage-500">Total Siswa</p>
+                    <p id="stat-total" class="text-2xl sm:text-3xl font-display font-extrabold text-sage-800 mt-1">0</p>
+                </div>
+                <div class="bg-white rounded-2xl p-4 border border-sage-200 shadow-sm">
+                    <p class="text-xs font-bold text-sage-500">Sudah Terkirim</p>
+                    <p id="stat-submitted" class="text-2xl sm:text-3xl font-display font-extrabold text-sage-600 mt-1">0</p>
+                </div>
+                <div class="bg-white rounded-2xl p-4 border border-dustypink-200 shadow-sm">
+                    <p class="text-xs font-bold text-dustypink-500">Belum Terkirim</p>
+                    <p id="stat-pending" class="text-2xl sm:text-3xl font-display font-extrabold text-dustypink-500 mt-1">0</p>
+                </div>
+                <div class="bg-white rounded-2xl p-4 border border-softyellow-300 shadow-sm">
+                    <p class="text-xs font-bold text-warmbrown-500">Partisipasi</p>
+                    <p id="stat-percent" class="text-2xl sm:text-3xl font-display font-extrabold text-warmbrown-600 mt-1">0%</p>
+                </div>
+            </div>
+
+            <!-- Grafik Rekapitulasi 15 Daun Karakter -->
+            <div class="bg-white rounded-3xl p-5 sm:p-6 border border-sage-200 shadow-sm">
+                <h3 class="font-display font-bold text-lg text-sage-800 mb-1"><i class="fa-solid fa-chart-bar text-sage-500 mr-2"></i>Rekapitulasi 15 Daun Karakter Terbanyak</h3>
+                <p class="text-xs text-sage-500 mb-4">Berdasarkan seluruh refleksi yang sudah dikirim orang tua.</p>
+                <div id="char-chart-container" class="space-y-2.5"></div>
+            </div>
+
+            <!-- Tabs Daftar Siswa & Baca Semua -->
+            <div class="bg-white rounded-3xl border border-sage-200 shadow-sm overflow-hidden">
+                <div class="flex border-b border-sage-200 bg-sage-50/60">
+                    <button id="tab-btn-list" onclick="switchTeacherTab('list')" class="flex-1 py-3.5 text-sm font-bold text-sage-800 border-b-2 border-sage-600 bg-white">
+                        <i class="fa-solid fa-list-check mr-1.5"></i> Daftar Siswa
+                    </button>
+                    <button id="tab-btn-all" onclick="switchTeacherTab('all')" class="flex-1 py-3.5 text-sm font-bold text-sage-500 border-b-2 border-transparent hover:text-sage-700">
+                        <i class="fa-solid fa-book-open-reader mr-1.5"></i> Baca Semua Refleksi
+                    </button>
+                </div>
+
+                <!-- Tab 1: Daftar Siswa -->
+                <div id="teacher-tab-list" class="p-4 sm:p-6">
+                    <div class="flex flex-col sm:flex-row gap-3 mb-4">
+                        <div class="relative flex-1">
+                            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-sage-400"></i>
+                            <input type="text" id="teacher-search" oninput="renderTeacherDashboard()" placeholder="Cari nama siswa..." class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-sage-200 bg-cream-50 text-sm focus:outline-none focus:ring-2 focus:ring-sage-400">
+                        </div>
+                        <select id="teacher-filter" onchange="renderTeacherDashboard()" class="px-4 py-2.5 rounded-xl border border-sage-200 bg-cream-50 text-sm font-semibold text-sage-700 focus:outline-none focus:ring-2 focus:ring-sage-400">
+                            <option value="all">Semua Status</option>
+                            <option value="submitted">Sudah Terkirim</option>
+                            <option value="pending">Belum Terkirim</option>
+                        </select>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-sm">
+                            <thead>
+                                <tr class="border-b border-sage-200 text-sage-600 text-xs uppercase">
+                                    <th class="py-3 px-2">No</th>
+                                    <th class="py-3 px-2">Nama Siswa</th>
+                                    <th class="py-3 px-2">Status</th>
+                                    <th class="py-3 px-2 hidden sm:table-cell">Waktu Kirim</th>
+                                    <th class="py-3 px-2 text-right">Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="teacher-students-tbody" class="divide-y divide-sage-100"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Tab 2: Baca Semua Refleksi -->
+                <div id="teacher-tab-all" class="hidden p-4 sm:p-6 space-y-4">
+                    <div id="teacher-all-reflections" class="space-y-5"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== MODAL KONFIRMASI KIRIM ==================== -->
+    <div id="modal-confirm-submit" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl text-center page-fade">
+            <div class="w-16 h-16 rounded-full bg-sage-100 text-sage-600 flex items-center justify-center text-3xl mx-auto mb-4">
+                <i class="fa-solid fa-paper-plane"></i>
+            </div>
+            <h3 class="font-display font-extrabold text-xl text-sage-800">Kirim Refleksi Sekarang?</h3>
+            <p class="text-sm text-sage-600 mt-2 leading-relaxed">
+                Refleksi untuk ananda <strong id="confirm-child-name"></strong> akan disimpan secara permanen dan dikirim kepada <strong>Bu Bety</strong>. Pastikan data sudah sesuai.
+            </p>
+            <div class="mt-6 flex gap-3">
+                <button onclick="closeConfirmSubmitModal()" class="flex-1 py-3 rounded-xl border border-sage-300 text-sage-700 font-bold text-sm hover:bg-sage-50">Periksa Lagi</button>
+                <button id="btn-final-submit" onclick="submitReflectionToCloud()" class="flex-1 py-3 rounded-xl bg-sage-600 hover:bg-sage-700 text-white font-bold text-sm shadow-md">Ya, Kirim 🌿</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL LOGIN RUANG GURU ==================== -->
+    <div id="modal-teacher-login" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl page-fade relative">
+            <button onclick="closeTeacherLogin()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-sage-100 text-sage-600 hover:bg-sage-200 flex items-center justify-center">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="text-center mb-5">
+                <div class="w-14 h-14 rounded-2xl bg-warmbrown-500 text-white flex items-center justify-center text-2xl mx-auto mb-3 shadow">
+                    <i class="fa-solid fa-lock"></i>
+                </div>
+                <h3 class="font-display font-extrabold text-xl text-sage-800">Masuk Ruang Guru</h3>
+                <p class="text-xs text-sage-500 mt-1">Halaman khusus Wali Kelas SDN Pacul 02</p>
+            </div>
+            <form onsubmit="handleTeacherLogin(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-sage-700 mb-1">ID / Email Guru</label>
+                    <input type="text" id="login-email" required autocomplete="off" class="w-full px-4 py-3 rounded-xl border border-sage-300 bg-cream-50 text-sm focus:outline-none focus:ring-2 focus:ring-warmbrown-400">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-sage-700 mb-1">Kata Sandi</label>
+                    <input type="password" id="login-password" required class="w-full px-4 py-3 rounded-xl border border-sage-300 bg-cream-50 text-sm focus:outline-none focus:ring-2 focus:ring-warmbrown-400">
+                </div>
+                <button type="submit" class="w-full py-3.5 rounded-xl bg-warmbrown-500 hover:bg-warmbrown-600 text-white font-display font-bold shadow-md transition">
+                    Masuk Dashboard
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL ATUR DAFTAR SISWA ==================== -->
+    <div id="modal-manage-students" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl page-fade">
+            <h3 class="font-display font-extrabold text-xl text-sage-800">Atur Daftar Nama Siswa</h3>
+            <p class="text-xs text-sage-600 mt-1 mb-3">Tulis atau tempel (copy-paste) satu nama siswa per baris. Daftar ini akan langsung tersinkronisasi ke halaman Identitas Ananda.</p>
+            <textarea id="textarea-students-list" rows="12" class="w-full px-4 py-3 rounded-2xl border border-sage-300 bg-cream-50 text-sm font-semibold text-sage-800 focus:outline-none focus:ring-2 focus:ring-sage-400"></textarea>
+            <div class="mt-4 flex justify-end gap-2">
+                <button onclick="closeManageStudentsModal()" class="px-5 py-2.5 rounded-xl border border-sage-300 text-sage-700 font-bold text-sm">Batal</button>
+                <button onclick="saveStudentsList()" class="px-6 py-2.5 rounded-xl bg-sage-600 hover:bg-sage-700 text-white font-bold text-sm shadow">Simpan Daftar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL DETAIL REFLEKSI SISWA (PRINTABLE) ==================== -->
+    <div id="modal-detail-reflection" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-3xl w-full max-h-[90vh] flex flex-col shadow-2xl print-modal">
+            <div class="p-5 border-b border-sage-200 flex items-center justify-between no-print">
+                <h3 class="font-display font-extrabold text-lg text-sage-800">Detail Refleksi Wali Murid</h3>
+                <div class="flex items-center gap-2">
+                    <button onclick="window.print()" class="px-4 py-2 rounded-xl bg-sage-600 hover:bg-sage-700 text-white font-bold text-xs">
+                        <i class="fa-solid fa-print mr-1"></i> Cetak PDF
+                    </button>
+                    <button onclick="closeDetailModal()" class="w-8 h-8 rounded-full bg-sage-100 text-sage-600 hover:bg-sage-200 flex items-center justify-center">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+            </div>
+            <div id="detail-reflection-body" class="p-6 overflow-y-auto space-y-4 text-sm"></div>
+        </div>
+    </div>
+
+    <!-- ==================== SCRIPT UTAMA & FIREBASE ==================== -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, setDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // ---- Daftar Default 32 Siswa SDN Pacul 02 Kelas 5 ----
+        const DEFAULT_STUDENTS = [
+            "AHMAD ADAM FAUZANI", "AHMAD SATRIO", "AIRA PUTRI RAMADHANI", "ALBY AZZA AR RASYID",
+            "ALDAN ALKHALIFI ZIKRI", "ANDIKA ARDIYANTO", "ANISA NUR RAHMADANI", "ARKA ADITYA PRAMANA",
+            "ARSYA APRILIA", "AZKA ANDREANADI SYAHPUTRA", "BIANDRA ABQORI AGAM", "BILAL RIKO JULISTIAMO",
+            "BILQIS KHUMAEROH", "DIAN EKA NOVIYANTI", "KEVIN AZKA PRATAMA", "KHUSNUL FADHILAH",
+            "MEGA SELVIA NINGSIH", "MEILIN SAFIRA", "MUHAMMAD ALIF ABDULLAH", "MUHAMMAD KENZIE ARFATHAN",
+            "NAUFAL YUDHA PRATAMA", "PRADIPTA RAMADHANI", "RAFIF AL BARRA", "RAISYAH RIZKIYYANABILLAH",
+            "REGINA AZKIATUN NUFUS", "REGINA BIANCONERRI ZUHAR", "RIFKI PUTRA SETIAWAN", "SULTHAN AFLAH DZULFIKAR",
+            "SYAHIR ZAFRAN ARYASATYA", "WAFIQ NURUL HAFIZA", "ZAFAR ARYANI", "ZATULINI"
+        ];
+
+        // ---- 15 Daun Karakter Pohon Harapan ----
+        const CHARACTER_LEAVES = [
+            "Mandiri", "Bertanggung Jawab", "Disiplin", "Percaya Diri", "Jujur",
+            "Santun", "Peduli", "Gemar Membantu", "Rajin Beribadah", "Tekun Belajar",
+            "Berani Mencoba", "Menghargai Orang Lain", "Mengelola Emosi", "Menjaga Kebersihan", "Pantang Menyerah"
+        ];
+
+        const STEP_TITLES = [
+            "Mengenang Perjalanan",
+            "Mengenali Tumbuh Kembang",
+            "Pohon Harapan",
+            "Menanam Kebiasaan Baik",
+            "Surat Penuh Apresiasi",
+            "Merayakan Jejak Baik"
+        ];
+
+        // ---- State Aplikasi ----
+        let db = null;
+        let auth = null;
+        let appId = typeof __app_id !== 'undefined' ? __app_id : 'jejak-baik-pacul02';
+        let currentUser = null;
+        let isTeacherLoggedIn = false;
+        let studentsList = [...DEFAULT_STUDENTS];
+        let allReflections = []; // array of objects from Firestore
+        let currentStep = 1;
+        let selectedLeaves = [];
+        const DRAFT_KEY = 'jejak_baik_draft_v1';
+
+        // ---- Inisialisasi Firebase ----
+        async function initFirebase() {
+            try {
+                if (typeof __firebase_config === 'undefined') {
+                    console.warn("Konfigurasi Firebase lingkungan tidak ditemukan. Berjalan dalam mode lokal sementara.");
+                    populateStudentDropdown();
+                    return;
+                }
+                const firebaseConfig = JSON.parse(__firebase_config);
+                const app = initializeApp(firebaseConfig);
+                auth = getAuth(app);
+                db = getFirestore(app);
+
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    const cred = await signInWithCustomToken(auth, __initial_auth_token);
+                    currentUser = cred.user;
+                } else {
+                    const cred = await signInAnonymously(auth);
+                    currentUser = cred.user;
+                }
+
+                listenToStudents();
+                listenToReflections();
+            } catch (err) {
+                console.error("Gagal menginisialisasi Firebase:", err);
+                showToast("Koneksi cloud belum tersedia. Draft tetap disimpan otomatis di perangkat Anda.", "warning");
+                populateStudentDropdown();
+            }
+        }
+
+        // ---- Listener Daftar Siswa (Real-time) ----
+        function listenToStudents() {
+            if (!db || !currentUser) return;
+            const ref = doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'students_list');
+            onSnapshot(ref, (snap) => {
+                if (snap.exists() && Array.isArray(snap.data().names) && snap.data().names.length > 0) {
+                    studentsList = snap.data().names;
+                } else {
+                    studentsList = [...DEFAULT_STUDENTS];
+                }
+                populateStudentDropdown();
+                if (isTeacherLoggedIn) renderTeacherDashboard();
+            }, (err) => {
+                console.error("Error listen students:", err);
+            });
+        }
+
+        // ---- Listener Data Refleksi (Real-time) ----
+        function listenToReflections() {
+            if (!db || !currentUser) return;
+            const colRef = collection(db, 'artifacts', appId, 'public', 'data', 'reflections');
+            onSnapshot(colRef, (snapshot) => {
+                const items = [];
+                snapshot.forEach((docSnap) => {
+                    items.push({ id: docSnap.id, ...docSnap.data() });
+                });
+                allReflections = items;
+                checkIfSelectedStudentSubmitted();
+                if (isTeacherLoggedIn) renderTeacherDashboard();
+            }, (err) => {
+                console.error("Error listen reflections:", err);
+            });
+        }
+
+        // ---- Util Notifikasi Toast ----
+        window.showToast = function(msg, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const colors = {
+                success: 'bg-sage-700 text-white border-sage-800',
+                error: 'bg-dustypink-500 text-white border-dustypink-600',
+                warning: 'bg-softyellow-200 text-warmbrown-700 border-softyellow-400'
+            };
+            const icons = {
+                success: 'fa-circle-check',
+                error: 'fa-triangle-exclamation',
+                warning: 'fa-circle-info'
+            };
+            const el = document.createElement('div');
+            el.className = `pointer-events-auto flex items-start gap-2.5 px-4 py-3 rounded-2xl border shadow-lg text-xs sm:text-sm font-bold page-fade ${colors[type] || colors.success}`;
+            el.innerHTML = `<i class="fa-solid ${icons[type] || icons.success} mt-0.5"></i><span>${msg}</span>`;
+            container.appendChild(el);
+            setTimeout(() => { el.remove(); }, 4500);
+        };
+
+        // ---- Navigasi Halaman ----
+        window.showPage = function(pageId) {
+            ['page-cover', 'page-identity', 'page-steps-wrapper', 'page-closing', 'page-teacher-dashboard'].forEach(id => {
+                document.getElementById(id).classList.add('hidden');
+            });
+            document.getElementById(pageId).classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
+
+        window.startReflection = function() {
+            showPage('page-identity');
+        };
+
+        window.goHomeOrConfirm = function() {
+            if (isTeacherLoggedIn) {
+                showPage('page-teacher-dashboard');
+            } else {
+                showPage('page-cover');
+            }
+        };
+
+        window.goHomeFresh = function() {
+            showPage('page-cover');
+        };
+
+        // ---- Dropdown Siswa ----
+        function populateStudentDropdown() {
+            const select = document.getElementById('input-student-name');
+            const currentVal = select.value;
+            select.innerHTML = '<option value="">-- Pilih Nama Ananda --</option>';
+            studentsList.forEach(name => {
+                const opt = document.createElement('option');
+                opt.value = name;
+                opt.textContent = name;
+                select.appendChild(opt);
+            });
+            if (currentVal && studentsList.includes(currentVal)) {
+                select.value = currentVal;
+            }
+        }
+
+        function normalizeId(name) {
+            return (name || '').trim().toUpperCase().replace(/[^A-Z0-9]+/g, '_');
+        }
+
+        function checkIfSelectedStudentSubmitted() {
+            const name = document.getElementById('input-student-name').value;
+            const warning = document.getElementById('student-already-submitted-warning');
+            if (!name) {
+                warning.classList.add('hidden');
+                return false;
+            }
+            const exists = allReflections.some(r => r.studentName === name || r.id === normalizeId(name));
+            if (exists) {
+                warning.classList.remove('hidden');
+            } else {
+                warning.classList.add('hidden');
+            }
+            return exists;
+        }
+
+        window.handleStudentSelect = function() {
+            checkIfSelectedStudentSubmitted();
+            updateChildNamePlaceholders();
+            saveDraft();
+        };
+
+        function updateChildNamePlaceholders() {
+            const name = document.getElementById('input-student-name').value || 'Ananda';
+            document.querySelectorAll('.js-child-name').forEach(el => {
+                el.textContent = name;
+            });
+        }
+
+        // ---- Simpan Identitas & Lanjut ----
+        window.saveIdentityAndContinue = function() {
+            const studentName = document.getElementById('input-student-name').value.trim();
+            const parentName = document.getElementById('input-parent-name').value.trim();
+            if (!studentName) {
+                showToast("Mohon pilih nama lengkap ananda terlebih dahulu.", "warning");
+                return;
+            }
+            if (!parentName) {
+                showToast("Mohon isi nama Ayah/Bunda/Wali murid terlebih dahulu.", "warning");
+                return;
+            }
+            if (checkIfSelectedStudentSubmitted()) {
+                showToast("Refleksi untuk ananda ini sudah pernah dikirim sebelumnya.", "error");
+                return;
+            }
+            updateChildNamePlaceholders();
+            saveDraft();
+            showPage('page-steps-wrapper');
+            goToStep(1);
+        };
+
+        // ---- Navigasi 6 Tahap ----
+        window.goToStep = function(stepNum) {
+            currentStep = stepNum;
+            document.querySelectorAll('.step-content').forEach(el => el.classList.add('hidden'));
+            document.getElementById(`step-${stepNum}`).classList.remove('hidden');
+
+            const pct = Math.round((stepNum / 6) * 100);
+            document.getElementById('step-badge-num').textContent = stepNum;
+            document.getElementById('step-header-title').textContent = STEP_TITLES[stepNum - 1];
+            document.getElementById('step-percent-text').textContent = pct + '%';
+            document.getElementById('step-progress-bar').style.width = pct + '%';
+
+            const pill = document.getElementById('step-status-pill');
+            if (stepNum === 6) {
+                pill.textContent = 'Siap dikirim';
+                pill.className = 'text-[11px] font-bold px-2.5 py-1 rounded-full bg-sage-100 text-sage-700';
+                renderSummary();
+            } else {
+                pill.textContent = 'Sedang dikerjakan';
+                pill.className = 'text-[11px] font-bold px-2.5 py-1 rounded-full bg-softyellow-100 text-warmbrown-600';
+            }
+
+            // Render dots
+            const dots = document.getElementById('step-dots-container');
+            dots.innerHTML = '';
+            for (let i = 1; i <= 6; i++) {
+                const d = document.createElement('button');
+                d.type = 'button';
+                d.onclick = () => { if (i <= stepNum) goToStep(i); };
+                d.className = `h-2 rounded-full transition-all ${i < stepNum ? 'bg-sage-500' : i === stepNum ? 'bg-softyellow-400' : 'bg-sage-100'}`;
+                dots.appendChild(d);
+            }
+
+            saveDraft();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
+
+        // ---- Pohon Harapan (15 Daun) ----
+        function renderLeaves() {
+            const grid = document.getElementById('leaves-grid');
+            grid.innerHTML = '';
+            CHARACTER_LEAVES.forEach(label => {
+                const isSelected = selectedLeaves.includes(label);
+                const isDisabled = !isSelected && selectedLeaves.length >= 3;
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = `leaf-btn px-4 py-2.5 rounded-full border-2 text-xs sm:text-sm font-bold flex items-center gap-1.5 shadow-sm ${
+                    isSelected ? 'leaf-selected' : 'bg-sage-500/95 border-sage-600 text-white'
+                } ${isDisabled ? 'leaf-disabled' : ''}`;
+                btn.innerHTML = `<i class="fa-solid fa-leaf ${isSelected ? 'text-warmbrown-600' : 'text-softyellow-200'}"></i><span>${label}</span>`;
+                btn.onclick = () => toggleLeaf(label);
+                grid.appendChild(btn);
+            });
+            document.getElementById('leaf-counter').textContent = `${selectedLeaves.length}/3`;
+        }
+
+        function toggleLeaf(label) {
+            const idx = selectedLeaves.indexOf(label);
+            if (idx > -1) {
+                selectedLeaves.splice(idx, 1);
+            } else {
+                if (selectedLeaves.length >= 3) {
+                    showToast("Maksimal 3 daun karakter. Ketuk daun yang sudah dipilih untuk membatalkan.", "warning");
+                    return;
+                }
+                selectedLeaves.push(label);
+            }
+            renderLeaves();
+            saveDraft();
+        }
+
+        window.validateStep3AndNext = function() {
+            if (selectedLeaves.length !== 3) {
+                showToast("Mohon pilih tepat 3 daun karakter untuk dikuatkan pada semester 2.", "warning");
+                return;
+            }
+            goToStep(4);
+        };
+
+        // ---- Amplop Surat ----
+        window.openEnvelope = function() {
+            document.getElementById('envelope-wrapper').classList.add('envelope-open');
+            document.getElementById('letter-child-box').classList.remove('hidden');
+            document.getElementById('btn-open-envelope').classList.add('hidden');
+            setTimeout(() => document.getElementById('t5-letter-child').focus(), 200);
+        };
+
+        // ---- Mengumpulkan Data Form ----
+        function collectFormData() {
+            const relationEl = document.querySelector('input[name="parent-relation"]:checked');
+            const prideEl = document.querySelector('input[name="t1-pride"]:checked');
+            return {
+                studentName: document.getElementById('input-student-name').value.trim(),
+                parentName: document.getElementById('input-parent-name').value.trim(),
+                parentRelation: relationEl ? relationEl.value : 'Ibu',
+                parentWa: document.getElementById('input-parent-wa').value.trim(),
+                t1Pride: prideEl ? prideEl.value : '',
+                t1Reason: document.getElementById('t1-q1-reason').value.trim(),
+                t1Q2: document.getElementById('t1-q2').value.trim(),
+                t1Q3: document.getElementById('t1-q3').value.trim(),
+                t1Q4: document.getElementById('t1-q4').value.trim(),
+                t1Q5: document.getElementById('t1-q5').value.trim(),
+                t1Q6: document.getElementById('t1-q6').value.trim(),
+                t1Q7: document.getElementById('t1-q7').value.trim(),
+                t2Q1: document.getElementById('t2-q1').value.trim(),
+                t2Q2: document.getElementById('t2-q2').value.trim(),
+                t2Q3: document.getElementById('t2-q3').value.trim(),
+                t2Q4: document.getElementById('t2-q4').value.trim(),
+                t2Q5: document.getElementById('t2-q5').value.trim(),
+                t2Q6: document.getElementById('t2-q6').value.trim(),
+                t2Q7: document.getElementById('t2-q7').value.trim(),
+                selectedLeaves: [...selectedLeaves],
+                t3Reason: document.getElementById('t3-reason').value.trim(),
+                t4Keep: document.getElementById('t4-keep').value.trim(),
+                t4New: document.getElementById('t4-new').value.trim(),
+                t4Support: document.getElementById('t4-support').value.trim(),
+                t5LetterChild: document.getElementById('t5-letter-child').value.trim(),
+                t5LetterTeacher: document.getElementById('t5-letter-teacher').value.trim(),
+            };
+        }
+
+        // ---- Auto-save Draft di localStorage ----
+        function saveDraft() {
+            try {
+                const data = collectFormData();
+                localStorage.setItem(DRAFT_KEY, JSON.stringify(data));
+                const badge = document.getElementById('draft-badge');
+                if (badge && data.studentName) {
+                    badge.classList.remove('hidden');
+                }
+            } catch (e) {}
+        }
+
+        function loadDraft() {
+            try {
+                const raw = localStorage.getItem(DRAFT_KEY);
+                if (!raw) return;
+                const d = JSON.parse(raw);
+                if (d.studentName) document.getElementById('input-student-name').value = d.studentName;
+                if (d.parentName) document.getElementById('input-parent-name').value = d.parentName;
+                if (d.parentRelation) {
+                    const r = document.querySelector(`input[name="parent-relation"][value="${d.parentRelation}"]`);
+                    if (r) r.checked = true;
+                }
+                if (d.parentWa) document.getElementById('input-parent-wa').value = d.parentWa;
+                if (d.t1Pride) {
+                    const p = document.querySelector(`input[name="t1-pride"][value="${d.t1Pride}"]`);
+                    if (p) p.checked = true;
+                }
+                document.getElementById('t1-q1-reason').value = d.t1Reason || '';
+                document.getElementById('t1-q2').value = d.t1Q2 || '';
+                document.getElementById('t1-q3').value = d.t1Q3 || '';
+                document.getElementById('t1-q4').value = d.t1Q4 || '';
+                document.getElementById('t1-q5').value = d.t1Q5 || '';
+                document.getElementById('t1-q6').value = d.t1Q6 || '';
+                document.getElementById('t1-q7').value = d.t1Q7 || '';
+                document.getElementById('t2-q1').value = d.t2Q1 || '';
+                document.getElementById('t2-q2').value = d.t2Q2 || '';
+                document.getElementById('t2-q3').value = d.t2Q3 || '';
+                document.getElementById('t2-q4').value = d.t2Q4 || '';
+                document.getElementById('t2-q5').value = d.t2Q5 || '';
+                document.getElementById('t2-q6').value = d.t2Q6 || '';
+                document.getElementById('t2-q7').value = d.t2Q7 || '';
+                if (Array.isArray(d.selectedLeaves)) selectedLeaves = d.selectedLeaves.slice(0, 3);
+                document.getElementById('t3-reason').value = d.t3Reason || '';
+                document.getElementById('t4-keep').value = d.t4Keep || '';
+                document.getElementById('t4-new').value = d.t4New || '';
+                document.getElementById('t4-support').value = d.t4Support || '';
+                document.getElementById('t5-letter-child').value = d.t5LetterChild || '';
+                document.getElementById('t5-letter-teacher').value = d.t5LetterTeacher || '';
+                if (d.t5LetterChild) openEnvelope();
+                updateChildNamePlaceholders();
+                renderLeaves();
+            } catch (e) {}
+        }
+
+        // ---- Render Ringkasan Tahap 6 ----
+        function renderSummary() {
+            const d = collectFormData();
+            const safe = (v) => v ? v.replace(/</g, '&lt;') : '<span class="italic text-sage-400">(Belum diisi)</span>';
+            const leavesHtml = d.selectedLeaves.map(l => `<span class="inline-block px-3 py-1 rounded-full bg-softyellow-200 text-warmbrown-700 font-bold text-xs mr-1.5 mb-1.5">🌿 ${l}</span>`).join('');
+
+            document.getElementById('summary-container').innerHTML = `
+                <div class="bg-sage-50 rounded-2xl p-4 border border-sage-200">
+                    <h4 class="font-bold text-sage-800 mb-2">Identitas</h4>
+                    <p><strong>Nama Ananda:</strong> ${safe(d.studentName)}</p>
+                    <p><strong>Orang Tua / Wali:</strong> ${safe(d.parentName)} (${d.parentRelation})</p>
+                    <p><strong>WhatsApp:</strong> ${safe(d.parentWa)}</p>
+                </div>
+                <div class="bg-cream-50 rounded-2xl p-4 border border-cream-200 space-y-1.5">
+                    <h4 class="font-bold text-sage-800 mb-2">Tahap 1: Mengenang Perjalanan</h4>
+                    <p><strong>Perasaan Bangga:</strong> ${safe(d.t1Pride)} — ${safe(d.t1Reason)}</p>
+                    <p><strong>Hal Membahagiakan:</strong> ${safe(d.t1Q2)}</p>
+                    <p><strong>Cerita Sekolah:</strong> ${safe(d.t1Q3)}</p>
+                    <p><strong>Semangat Belajar:</strong> ${safe(d.t1Q4)}</p>
+                    <p><strong>Perubahan Positif:</strong> ${safe(d.t1Q5)}</p>
+                    <p><strong>Tantangan:</strong> ${safe(d.t1Q6)}</p>
+                    <p><strong>Pesan Perjalanan:</strong> ${safe(d.t1Q7)}</p>
+                </div>
+                <div class="bg-softyellow-100/50 rounded-2xl p-4 border border-softyellow-300">
+                    <h4 class="font-bold text-warmbrown-700 mb-2">Tahap 3: Tiga Daun Pilihan</h4>
+                    <div class="mb-2">${leavesHtml || '<span class="italic text-sage-400">Belum memilih</span>'}</div>
+                    <p><strong>Alasan:</strong> ${safe(d.t3Reason)}</p>
+                </div>
+                <div class="bg-sage-50/70 rounded-2xl p-4 border border-sage-200 space-y-1.5">
+                    <h4 class="font-bold text-sage-800 mb-2">Tahap 4: Kebiasaan Baik</h4>
+                    <p><strong>Dipertahankan:</strong> ${safe(d.t4Keep)}</p>
+                    <p><strong>Kebiasaan Baru:</strong> ${safe(d.t4New)}</p>
+                    <p><strong>Dukungan Orang Tua:</strong> ${safe(d.t4Support)}</p>
+                </div>
+                <div class="bg-dustypink-100/60 rounded-2xl p-4 border border-dustypink-200 space-y-1.5">
+                    <h4 class="font-bold text-sage-800 mb-2">Tahap 5: Surat Apresiasi</h4>
+                    <p><strong>Surat untuk Ananda:</strong> ${safe(d.t5LetterChild)}</p>
+                    <p><strong>Pesan untuk Bu Bety:</strong> ${safe(d.t5LetterTeacher)}</p>
+                </div>
+            `;
+        }
+
+        // ---- Modal Konfirmasi & Simpan ke Firestore ----
+        window.openConfirmSubmitModal = function() {
+            const name = document.getElementById('input-student-name').value.trim();
+            document.getElementById('confirm-child-name').textContent = name;
+            document.getElementById('modal-confirm-submit').classList.remove('hidden');
+        };
+        window.closeConfirmSubmitModal = function() {
+            document.getElementById('modal-confirm-submit').classList.add('hidden');
+        };
+
+        window.submitReflectionToCloud = async function() {
+            const btn = document.getElementById('btn-final-submit');
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-1"></i> Menyimpan...';
+
+            const data = collectFormData();
+            const docId = normalizeId(data.studentName);
+            const now = new Date();
+            const formattedDate = now.toLocaleString('id-ID', {
+                day: '2-digit', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit'
+            }) + ' WIB';
+
+            const payload = {
+                ...data,
+                status: 'TERKIRIM',
+                submittedAt: now.toISOString(),
+                submittedAtLabel: formattedDate
+            };
+
+            try {
+                if (!db || !currentUser) {
+                    throw new Error("Database cloud belum terhubung.");
+                }
+                await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'reflections', docId), payload);
+                localStorage.removeItem(DRAFT_KEY);
+                closeConfirmSubmitModal();
+                document.getElementById('closing-child-name').textContent = data.studentName;
+                document.getElementById('closing-timestamp').textContent = formattedDate;
+                showPage('page-closing');
+                showToast("Alhamdulillah, refleksi berhasil dikirim dan tersimpan!", "success");
+            } catch (err) {
+                console.error("Gagal menyimpan refleksi:", err);
+                showToast("Gagal mengirim ke server. Mohon periksa koneksi internet dan coba lagi.", "error");
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = 'Ya, Kirim 🌿';
+            }
+        };
+
+        // ==================== FITUR RUANG GURU ====================
+        window.openTeacherLogin = function() {
+            if (isTeacherLoggedIn) {
+                showPage('page-teacher-dashboard');
+                renderTeacherDashboard();
+            } else {
+                document.getElementById('login-email').value = '';
+                document.getElementById('login-password').value = '';
+                document.getElementById('modal-teacher-login').classList.remove('hidden');
+            }
+        };
+        window.closeTeacherLogin = function() {
+            document.getElementById('modal-teacher-login').classList.add('hidden');
+        };
+
+        window.handleTeacherLogin = function(e) {
+            e.preventDefault();
+            const email = document.getElementById('login-email').value.trim();
+            const pass = document.getElementById('login-password').value;
+            if (email === 'atikariani50@guru.sd.belajar.id' && pass === 'gendul23') {
+                isTeacherLoggedIn = true;
+                closeTeacherLogin();
+                showPage('page-teacher-dashboard');
+                renderTeacherDashboard();
+                showToast("Selamat datang kembali, Bu Bety!", "success");
+            } else {
+                showToast("ID/Email atau kata sandi tidak sesuai.", "error");
+            }
+        };
+
+        window.logoutTeacher = function() {
+            isTeacherLoggedIn = false;
+            showPage('page-cover');
+            showToast("Anda telah keluar dari Ruang Guru.", "success");
+        };
+
+        window.switchTeacherTab = function(tab) {
+            const btnList = document.getElementById('tab-btn-list');
+            const btnAll = document.getElementById('tab-btn-all');
+            if (tab === 'list') {
+                document.getElementById('teacher-tab-list').classList.remove('hidden');
+                document.getElementById('teacher-tab-all').classList.add('hidden');
+                btnList.className = 'flex-1 py-3.5 text-sm font-bold text-sage-800 border-b-2 border-sage-600 bg-white';
+                btnAll.className = 'flex-1 py-3.5 text-sm font-bold text-sage-500 border-b-2 border-transparent hover:text-sage-700';
+            } else {
+                document.getElementById('teacher-tab-list').classList.add('hidden');
+                document.getElementById('teacher-tab-all').classList.remove('hidden');
+                btnAll.className = 'flex-1 py-3.5 text-sm font-bold text-sage-800 border-b-2 border-sage-600 bg-white';
+                btnList.className = 'flex-1 py-3.5 text-sm font-bold text-sage-500 border-b-2 border-transparent hover:text-sage-700';
+                renderAllReflectionsTab();
+            }
+        };
+
+        window.renderTeacherDashboard = function() {
+            const total = studentsList.length;
+            const submittedMap = {};
+            allReflections.forEach(r => {
+                submittedMap[r.studentName] = r;
+            });
+
+            let submittedCount = 0;
+            studentsList.forEach(s => { if (submittedMap[s]) submittedCount++; });
+            const pendingCount = Math.max(0, total - submittedCount);
+            const pct = total > 0 ? Math.round((submittedCount / total) * 100) : 0;
+
+            document.getElementById('stat-total').textContent = total;
+            document.getElementById('stat-submitted').textContent = submittedCount;
+            document.getElementById('stat-pending').textContent = pendingCount;
+            document.getElementById('stat-percent').textContent = pct + '%';
+
+            // Chart 15 Karakter
+            const counts = {};
+            CHARACTER_LEAVES.forEach(c => counts[c] = 0);
+            allReflections.forEach(r => {
+                if (Array.isArray(r.selectedLeaves)) {
+                    r.selectedLeaves.forEach(l => { if (counts[l] !== undefined) counts[l]++; });
+                }
+            });
+            const sortedChars = Object.entries(counts).sort((a, b) => b[1] - a[1]);
+            const maxVal = Math.max(1, sortedChars[0]?.[1] || 1);
+            const chartEl = document.getElementById('char-chart-container');
+            chartEl.innerHTML = sortedChars.map(([name, val]) => {
+                const widthPct = Math.round((val / maxVal) * 100);
+                return `
+                    <div class="flex items-center gap-3 text-xs sm:text-sm">
+                        <span class="w-36 sm:w-44 font-semibold text-sage-700 truncate">${name}</span>
+                        <div class="flex-1 h-4 bg-sage-100 rounded-full overflow-hidden">
+                            <div class="h-full bg-gradient-to-r from-sage-400 to-softyellow-400 rounded-full transition-all duration-500" style="width:${widthPct}%"></div>
+                        </div>
+                        <span class="w-8 text-right font-extrabold text-sage-800">${val}</span>
+                    </div>
+                `;
+            }).join('');
+
+            // Tabel Siswa
+            const q = document.getElementById('teacher-search').value.toLowerCase();
+            const filter = document.getElementById('teacher-filter').value;
+            const tbody = document.getElementById('teacher-students-tbody');
+            tbody.innerHTML = '';
+
+            let idx = 0;
+            studentsList.forEach(name => {
+                const rec = submittedMap[name];
+                const isDone = Boolean(rec);
+                if (q && !name.toLowerCase().includes(q)) return;
+                if (filter === 'submitted' && !isDone) return;
+                if (filter === 'pending' && isDone) return;
+                idx++;
+                const tr = document.createElement('tr');
+                tr.className = 'hover:bg-sage-50/70 transition';
+                tr.innerHTML = `
+                    <td class="py-3 px-2 text-sage-500 font-semibold">${idx}</td>
+                    <td class="py-3 px-2 font-bold text-sage-800">${name}</td>
+                    <td class="py-3 px-2">
+                        ${isDone
+                            ? '<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-sage-100 text-sage-700 text-xs font-bold"><i class="fa-solid fa-check"></i> Terkirim</span>'
+                            : '<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-dustypink-100 text-dustypink-500 text-xs font-bold">Belum</span>'
+                        }
+                    </td>
+                    <td class="py-3 px-2 text-xs text-sage-500 hidden sm:table-cell">${isDone ? (rec.submittedAtLabel || '-') : '-'}</td>
+                    <td class="py-3 px-2 text-right">
+                        ${isDone
+                            ? `<button onclick="openDetailModal('${name.replace(/'/g, "\\'")}')" class="px-3 py-1.5 rounded-lg bg-sage-600 hover:bg-sage-700 text-white text-xs font-bold">Lihat Refleksi</button>`
+                            : '<span class="text-xs text-sage-400">-</span>'
+                        }
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        };
+
+        function buildDetailHtml(r) {
+            const safe = (v) => v ? v.replace(/</g, '&lt;') : '-';
+            const leaves = Array.isArray(r.selectedLeaves) ? r.selectedLeaves.map(l => `<span class="inline-block px-2.5 py-1 rounded-full bg-softyellow-200 text-warmbrown-700 text-xs font-bold mr-1">🌿 ${l}</span>`).join('') : '-';
+            return `
+                <div class="border-b border-sage-200 pb-3">
+                    <h4 class="font-display font-extrabold text-lg text-sage-800">${safe(r.studentName)}</h4>
+                    <p class="text-xs text-sage-600">Orang tua: <strong>${safe(r.parentName)}</strong> (${safe(r.parentRelation)}) &bull; WA: ${safe(r.parentWa)} &bull; Dikirim: ${safe(r.submittedAtLabel)}</p>
+                </div>
+                <div class="grid grid-cols-1 gap-3 mt-3 text-sm">
+                    <div class="bg-cream-50 p-3 rounded-xl border border-cream-200">
+                        <p class="font-bold text-sage-800 text-xs uppercase mb-1">Tahap 1 – Mengenang Perjalanan</p>
+                        <p><strong>Kebanggaan:</strong> ${safe(r.t1Pride)} — ${safe(r.t1Reason)}</p>
+                        <p><strong>Hal Membahagiakan:</strong> ${safe(r.t1Q2)}</p>
+                        <p><strong>Kegiatan Sering Diceritakan:</strong> ${safe(r.t1Q3)}</p>
+                        <p><strong>Semangat Sekolah:</strong> ${safe(r.t1Q4)}</p>
+                        <p><strong>Perubahan Positif:</strong> ${safe(r.t1Q5)}</p>
+                        <p><strong>Tantangan:</strong> ${safe(r.t1Q6)}</p>
+                        <p><strong>Pesan Perjalanan:</strong> ${safe(r.t1Q7)}</p>
+                    </div>
+                    <div class="bg-sage-50/70 p-3 rounded-xl border border-sage-200">
+                        <p class="font-bold text-sage-800 text-xs uppercase mb-1">Tahap 2 – Mengenali Tumbuh Kembang</p>
+                        <p><strong>Kemandirian:</strong> ${safe(r.t2Q1)}</p>
+                        <p><strong>Tanggung Jawab Rumah:</strong> ${safe(r.t2Q2)}</p>
+                        <p><strong>Menghadapi Kesulitan:</strong> ${safe(r.t2Q3)}</p>
+                        <p><strong>Berani Berpendapat:</strong> ${safe(r.t2Q4)}</p>
+                        <p><strong>Interaksi Sosial:</strong> ${safe(r.t2Q5)}</p>
+                        <p><strong>Perlu Pendampingan:</strong> ${safe(r.t2Q6)}</p>
+                        <p><strong>Butuh Dukungan Bersama:</strong> ${safe(r.t2Q7)}</p>
+                    </div>
+                    <div class="bg-softyellow-100/60 p-3 rounded-xl border border-softyellow-300">
+                        <p class="font-bold text-warmbrown-700 text-xs uppercase mb-1">Tahap 3 – Pohon Harapan (3 Daun)</p>
+                        <div class="my-1">${leaves}</div>
+                        <p><strong>Alasan:</strong> ${safe(r.t3Reason)}</p>
+                    </div>
+                    <div class="bg-sage-50/70 p-3 rounded-xl border border-sage-200">
+                        <p class="font-bold text-sage-800 text-xs uppercase mb-1">Tahap 4 – Menanam Kebiasaan Baik</p>
+                        <p><strong>Dipertahankan:</strong> ${safe(r.t4Keep)}</p>
+                        <p><strong>Baru Dibangun:</strong> ${safe(r.t4New)}</p>
+                        <p><strong>Dukungan Orang Tua:</strong> ${safe(r.t4Support)}</p>
+                    </div>
+                    <div class="bg-dustypink-100/60 p-3 rounded-xl border border-dustypink-200">
+                        <p class="font-bold text-sage-800 text-xs uppercase mb-1">Tahap 5 – Surat Apresiasi</p>
+                        <p><strong>Untuk Ananda:</strong> ${safe(r.t5LetterChild)}</p>
+                        <p class="mt-2"><strong>Untuk Bu Bety:</strong> ${safe(r.t5LetterTeacher)}</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        window.openDetailModal = function(studentName) {
+            const rec = allReflections.find(r => r.studentName === studentName);
+            if (!rec) return;
+            document.getElementById('detail-reflection-body').innerHTML = buildDetailHtml(rec);
+            document.getElementById('modal-detail-reflection').classList.remove('hidden');
+        };
+        window.closeDetailModal = function() {
+            document.getElementById('modal-detail-reflection').classList.add('hidden');
+        };
+
+        function renderAllReflectionsTab() {
+            const box = document.getElementById('teacher-all-reflections');
+            if (allReflections.length === 0) {
+                box.innerHTML = '<p class="text-center text-sage-500 py-8">Belum ada refleksi yang dikirim.</p>';
+                return;
+            }
+            box.innerHTML = allReflections.map(r => `<div class="border border-sage-200 rounded-2xl p-4 bg-white shadow-sm">${buildDetailHtml(r)}</div>`).join('');
+        }
+
+        // ---- Atur Daftar Siswa ----
+        window.openManageStudentsModal = function() {
+            document.getElementById('textarea-students-list').value = studentsList.join('\n');
+            document.getElementById('modal-manage-students').classList.remove('hidden');
+        };
+        window.closeManageStudentsModal = function() {
+            document.getElementById('modal-manage-students').classList.add('hidden');
+        };
+        window.saveStudentsList = async function() {
+            const raw = document.getElementById('textarea-students-list').value;
+            const names = raw.split('\n').map(s => s.trim()).filter(Boolean);
+            if (names.length === 0) {
+                showToast("Daftar siswa tidak boleh kosong.", "warning");
+                return;
+            }
+            try {
+                if (db && currentUser) {
+                    await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'students_list'), { names });
+                }
+                studentsList = names;
+                populateStudentDropdown();
+                renderTeacherDashboard();
+                closeManageStudentsModal();
+                showToast("Daftar nama siswa berhasil diperbarui!", "success");
+            } catch (err) {
+                console.error(err);
+                showToast("Gagal menyimpan daftar siswa ke cloud.", "error");
+            }
+        };
+
+        // ---- Ekspor CSV ----
+        window.exportToCSV = function() {
+            if (allReflections.length === 0) {
+                showToast("Belum ada data refleksi untuk diekspor.", "warning");
+                return;
+            }
+            const headers = [
+                "Nama Siswa", "Nama Orang Tua", "Hubungan", "WA", "Waktu Kirim",
+                "Kebanggaan", "Alasan Bangga", "Hal Membahagiakan", "Cerita Sekolah", "Semangat Belajar", "Perubahan Positif", "Tantangan", "Pesan Perjalanan",
+                "Kemandirian", "Tanggung Jawab", "Hadapi Kesulitan", "Berani Berpendapat", "Interaksi", "Perlu Pendampingan", "Dukungan Bersama",
+                "3 Daun Pilihan", "Alasan Pilihan Daun", "Kebiasaan Dipertahankan", "Kebiasaan Baru", "Dukungan Orang Tua", "Surat untuk Ananda", "Pesan untuk Bu Bety"
+            ];
+            const esc = (v) => `"${String(v || '').replace(/"/g, '""')}"`;
+            const rows = allReflections.map(r => [
+                r.studentName, r.parentName, r.parentRelation, r.parentWa, r.submittedAtLabel,
+                r.t1Pride, r.t1Reason, r.t1Q2, r.t1Q3, r.t1Q4, r.t1Q5, r.t1Q6, r.t1Q7,
+                r.t2Q1, r.t2Q2, r.t2Q3, r.t2Q4, r.t2Q5, r.t2Q6, r.t2Q7,
+                (r.selectedLeaves || []).join('; '), r.t3Reason, r.t4Keep, r.t4New, r.t4Support, r.t5LetterChild, r.t5LetterTeacher
+            ].map(esc).join(','));
+
+            const csv = '\uFEFF' + [headers.map(esc).join(','), ...rows].join('\n');
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `Refleksi_Jejak_Baik_SDN_Pacul_02_${new Date().toISOString().slice(0,10)}.csv`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast("File CSV berhasil diunduh!", "success");
+        };
+
+        // ---- Auto-save listener pada semua input ----
+        document.addEventListener('input', (e) => {
+            if (e.target.matches('input, textarea, select') && !e.target.closest('#modal-teacher-login') && !e.target.closest('#page-teacher-dashboard')) {
+                saveDraft();
+            }
+        });
+
+        // ---- Boot ----
+        window.addEventListener('load', () => {
+            renderLeaves();
+            populateStudentDropdown();
+            loadDraft();
+            initFirebase();
+        });
+    </script>
+</body>
+</html>
